@@ -2056,7 +2056,7 @@
           </div>
           <p style="font-size:0.9rem;color:var(--muted);">提示：${q.def}</p>
           <div class="options-col">
-            ${q.opts.map(o => `<button type="button" class="opt-btn" data-val="${o}">${o}</button>`).join("")}
+            ${q.opts.map((o, i) => `<button type="button" class="opt-btn" data-opt-idx="${i}">${o}</button>`).join("")}
           </div>
           <div id="vNote" class="feedback-note"></div>
           <div style="margin-top:14px;">
@@ -2066,11 +2066,12 @@
 
         stage.querySelectorAll(".opt-btn").forEach(btn => {
           btn.addEventListener("click", () => {
-            const ans = btn.dataset.val;
+            const optIndex = parseInt(btn.dataset.optIdx, 10);
+            const ans = q.opts[optIndex];
             const ok = ans === q.zh;
-            stage.querySelectorAll(".opt-btn").forEach(b => {
+            stage.querySelectorAll(".opt-btn").forEach((b, idx) => {
               b.disabled = true;
-              if (b.dataset.val === q.zh) b.classList.add("right");
+              if (q.opts[idx] === q.zh) b.classList.add("right");
               else if (b === btn && !ok) b.classList.add("wrong");
             });
             completeVocabStep(ok, q, ans);
@@ -2248,8 +2249,8 @@
             ${extraBlock}
             <div style="font-weight:700;">${q.n}. ${q.prompt}</div>
             <div class="paper-opts">
-              ${q.options.map(op => `
-                <button type="button" class="opt-btn p-opt" data-idx="${idx}" data-op="${op.replace(/"/g, '&quot;')}">${op}</button>
+              ${q.options.map((op, opIdx) => `
+                <button type="button" class="opt-btn p-opt" data-idx="${idx}" data-op-idx="${opIdx}">${op}</button>
               `).join("")}
             </div>
             <div id="pexp-${idx}" class="explain-box"></div>
@@ -2276,7 +2277,7 @@
 
       currentExamQs.forEach((q, idx) => {
         const picked = document.querySelector(`.p-opt[data-idx="${idx}"].picked`);
-        const ans = picked ? picked.dataset.op : "";
+        const ans = picked ? q.options[parseInt(picked.dataset.opIdx, 10)] : "";
         const ok = ans === q.answer;
         if (ok) right++;
 
@@ -2284,9 +2285,10 @@
         card.classList.add(ok ? "mark-ok" : "mark-bad");
 
         document.querySelectorAll(`.p-opt[data-idx="${idx}"]`).forEach(btn => {
+          const val = q.options[parseInt(btn.dataset.opIdx, 10)];
           btn.disabled = true;
-          if (btn.dataset.op === q.answer) btn.classList.add("right");
-          else if (btn.dataset.op === ans && !ok) btn.classList.add("wrong");
+          if (val === q.answer) btn.classList.add("right");
+          else if (val === ans && !ok) btn.classList.add("wrong");
         });
 
         const exp = document.getElementById(`pexp-${idx}`);
