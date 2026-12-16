@@ -42,7 +42,6 @@
       padding-bottom: 56px;
     }
 
-    /* Top Summary & Timer Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -146,7 +145,6 @@
       filter: brightness(0.95);
     }
 
-    /* Main Layout */
     .wrap {
       max-width: 1040px;
       margin: 22px auto 0;
@@ -235,7 +233,6 @@
       font-weight: 800;
     }
 
-    /* A-Z Selector */
     .alpha-bar {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
@@ -326,7 +323,6 @@
       color: var(--primary);
     }
 
-    /* Mock Exam Grid */
     .exam-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
@@ -366,7 +362,6 @@
       color: var(--muted);
     }
 
-    /* Quiz Question UI */
     .q-meta {
       display: flex;
       justify-content: space-between;
@@ -475,7 +470,6 @@
       color: var(--bad);
     }
 
-    /* KET Realistic Exam Sections */
     .part-banner {
       background: var(--surface-soft);
       border-left: 4px solid var(--primary);
@@ -565,7 +559,6 @@
       display: block;
     }
 
-    /* Modal for Daily Summary */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -649,7 +642,6 @@
 </head>
 <body>
 
-  <!-- Top Bar -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-title">
@@ -688,7 +680,6 @@
       </div>
     </section>
 
-    <!-- Main Mode Switch -->
     <div class="nav-tabs">
       <button id="tabVocab" class="nav-tab active" type="button">
         <div class="tab-title">1. KET A–Z 單字測驗</div>
@@ -700,7 +691,6 @@
       </button>
     </div>
 
-    <!-- ==================== VOCAB SECTION ==================== -->
     <section id="vocabSection">
       <div class="panel" id="vocabSetupPanel">
         <div class="panel-head">
@@ -759,7 +749,6 @@
       </div>
     </section>
 
-    <!-- ==================== MOCK EXAM SECTION ==================== -->
     <section id="examSection" class="hide">
       <div class="panel" id="examListPanel">
         <div class="panel-head">
@@ -787,7 +776,6 @@
     </section>
   </main>
 
-  <!-- Daily Summary Modal -->
   <div id="summaryModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
     <div class="modal-card">
       <div class="panel-head" style="border-bottom:1px solid var(--border);padding-bottom:12px;">
@@ -835,7 +823,6 @@
   </div>
 
   <script>
-    /* KET Vocabulary Bank (A-Z) */
     const KET_WORDS = [
       { w: "airport", p: "n.", zh: "機場", def: "where planes take off and land" },
       { w: "arrive", p: "v.", zh: "到達", def: "to reach a place at the end of a trip" },
@@ -915,31 +902,22 @@
       { w: "zero", p: "n.", zh: "零", def: "the number 0" }
     ];
 
-    /* =========================================================
-       10 KET MOCK EXAM SETS (20 QUESTIONS EACH)
-       Structure per set (total = 20 questions):
-       - Part 1 (Q1–Q4): 告示／短訊理解 (4題)
-       - Part 2 (Q5–Q8): 日常對話接龍 (4題)
-       - Part 3 (Q9–Q14): 短文閱讀測驗 - 80~120字短文 + Right/Wrong/Doesn't say & 選擇 (6題)
-       - Part 4 (Q15–Q20): 篇章克漏字 - 同一篇文章挖空6題考介系詞/時態/連接詞/單字搭配 (6題)
-       ========================================================= */
     const EXAM_SETS = [
-      { id: 1, title: "第 1 回：旅行與週末計畫", desc: "火車延誤短訊・車站問答・京都小旅行短文・旅遊準備克漏字" },
-      { id: 2, title: "第 2 回：學校社團與課程", desc: "社團通知・借書對話・學校戲劇社短文・開學日誌克漏字" },
-      { id: 3, title: "第 3 回：美食餐廳與點餐", desc: "餐廳訂位紙條・點餐應答・夜市美食短文・烘焙坊體驗克漏字" },
-      { id: 4, title: "第 4 回：購物商店與折扣", desc: "特價告示・退換貨對話・假日市集短文・網購經驗克漏字" },
-      { id: 5, title: "第 5 回：健康運動與作息", desc: "游泳池告示・看病提議・晨跑習慣短文・健康生活克漏字" },
-      { id: 6, title: "第 6 回：家庭生活與居家", desc: "家人留言條・家務分工對話・搬新家短文・週末大掃除克漏字" },
-      { id: 7, title: "第 7 回：天氣季節與戶外", desc: "露營提醒簡訊・天氣提議・山區健行短文・四季旅遊克漏字" },
-      { id: 8, title: "第 8 回：城市生活與交通", desc: "公車改道公告・問路應答・單車城市短文・通勤日常克漏字" },
-      { id: 9, title: "第 9 回：興趣嗜好與藝文", desc: "音樂會票務簡訊・邀約回應・攝影社短文・學吉他克漏字" },
-      { id: 10, title: "第 10 回：KET 全真綜合檢定", desc: "生活公告・情境對話・暑期營隊短文・成長故事克漏字" }
+      { id: 1, title: "第 1 回：旅行與週末計畫", desc: "火車延誤短訊・車站問答・台南小旅行短文・社區園藝克漏字" },
+      { id: 2, title: "第 2 回：學校社團與課程", desc: "圖書館告示・問路應答・機器人社短文・英文演講克漏字" },
+      { id: 3, title: "第 3 回：美食餐廳與點餐", desc: "商店紙條・道歉應答・農場體驗短文・烘焙坊克漏字" },
+      { id: 4, title: "第 4 回：購物商店與折扣", desc: "泳池公告・試穿對話・假日市集短文・寒假準備克漏字" },
+      { id: 5, title: "第 5 回：健康運動與作息", desc: "家人便條・借用請求・河畔慢跑短文・週末整理克漏字" },
+      { id: 6, title: "第 6 回：家庭生活與居家", desc: "社團通知・頻率問答・搬新家短文・學吉他克漏字" },
+      { id: 7, title: "第 7 回：天氣季節與戶外", desc: "露營簡訊・報喜應答・松湖健行短文・逛夜市克漏字" },
+      { id: 8, title: "第 8 回：城市生活與交通", desc: "咖啡優惠・點餐建議・攝影社短文・晨讀習慣克漏字" },
+      { id: 9, title: "第 9 回：興趣嗜好與藝文", desc: "火車延誤短訊・問路應答・科學營短文・愛心義賣克漏字" },
+      { id: 10, title: "第 10 回：KET 全真綜合檢定", desc: "圖書館告示・道歉應答・烤餅乾短文・雨天居家克漏字" }
     ];
 
     const NOTICE_POOL = [
       {
-        notice: "【簡訊 from Leo】
-Hi Sam, the 4:30 bus is full today. I'm taking the 4:45 train instead. Meet me outside the station!",
+        notice: "【簡訊 from Leo】\nHi Sam, the 4:30 bus is full today. I'm taking the 4:45 train instead. Meet me outside the station!",
         q: "What is Leo doing now?",
         opts: [
           "He is going by train instead of bus.",
@@ -950,9 +928,7 @@ Hi Sam, the 4:30 bus is full today. I'm taking the 4:45 train instead. Meet me o
         exp: "簡訊提到公車客滿，Leo 改搭 4:45 的火車，並在車站外會合。"
       },
       {
-        notice: "【圖書館告示】
-Quiet Study Room
-No food or drinks allowed. Please return all books by Friday evening.",
+        notice: "【圖書館告示】\nQuiet Study Room\nNo food or drinks allowed. Please return all books by Friday evening.",
         q: "What does this notice tell students?",
         opts: [
           "You cannot eat or drink in this room.",
@@ -963,8 +939,7 @@ No food or drinks allowed. Please return all books by Friday evening.",
         exp: "No food or drinks allowed 表示此區禁止飲食。"
       },
       {
-        notice: "【商店紙條】
-Sorry, the shop will open 30 minutes late today (at 10:30 a.m.) because of a delivery.",
+        notice: "【商店紙條】\nSorry, the shop will open 30 minutes late today (at 10:30 a.m.) because of a delivery.",
         q: "When can customers go inside today?",
         opts: [
           "From 10:30 a.m.",
@@ -975,8 +950,7 @@ Sorry, the shop will open 30 minutes late today (at 10:30 a.m.) because of a del
         exp: "原本 10 點開門，延後 30 分鐘，所以今天 10:30 a.m. 才營業。"
       },
       {
-        notice: "【運動中心公告】
-Swimming pool closes at 6:00 p.m. on Sundays for cleaning. Last entry is 5:15 p.m.",
+        notice: "【運動中心公告】\nSwimming pool closes at 6:00 p.m. on Sundays for cleaning. Last entry is 5:15 p.m.",
         q: "On Sundays, what must swimmers remember?",
         opts: [
           "You cannot enter after 5:15 p.m.",
@@ -987,8 +961,7 @@ Swimming pool closes at 6:00 p.m. on Sundays for cleaning. Last entry is 5:15 p.
         exp: "Last entry is 5:15 p.m. 意思是最後入場時間為下午 5:15。"
       },
       {
-        notice: "【家人便條】
-Mom — I've already walked Max and done my homework. Dinner is in the fridge. Back at 8!",
+        notice: "【家人便條】\nMom — I've already walked Max and done my homework. Dinner is in the fridge. Back at 8!",
         q: "What has the writer already finished?",
         opts: [
           "Walking the dog and doing homework",
@@ -999,8 +972,7 @@ Mom — I've already walked Max and done my homework. Dinner is in the fridge. B
         exp: "already walked Max and done my homework 表示已經遛狗並寫完作業。"
       },
       {
-        notice: "【學校社團通知】
-Music Club practice moved from Room 202 to the Hall today because the piano is being fixed.",
+        notice: "【學校社團通知】\nMusic Club practice moved from Room 202 to the Hall today because the piano is being fixed.",
         q: "Why is practice in the Hall today?",
         opts: [
           "Someone is repairing the piano.",
@@ -1011,8 +983,7 @@ Music Club practice moved from Room 202 to the Hall today because the piano is b
         exp: "because the piano is being fixed 說明是因為鋼琴正在修理。"
       },
       {
-        notice: "【露營領隊簡訊】
-Bring warm jackets tonight! It will be windy and around 12°C up on the hill.",
+        notice: "【露營領隊簡訊】\nBring warm jackets tonight! It will be windy and around 12°C up on the hill.",
         q: "What advice does the message give?",
         opts: [
           "Wear warm clothes for cold, windy weather.",
@@ -1023,8 +994,7 @@ Bring warm jackets tonight! It will be windy and around 12°C up on the hill.",
         exp: "晚上山上起風且約 12°C，提醒大家帶保暖外套。"
       },
       {
-        notice: "【咖啡廳優惠牌】
-Buy any sandwich before 11:00 a.m. and get a small coffee for free!",
+        notice: "【咖啡廳優惠牌】\nBuy any sandwich before 11:00 a.m. and get a small coffee for free!",
         q: "How can you get a free small coffee?",
         opts: [
           "Order a sandwich in the morning before 11.",
@@ -1038,8 +1008,7 @@ Buy any sandwich before 11:00 a.m. and get a small coffee for free!",
 
     const DIALOGUE_POOL = [
       {
-        prompt: "A: Would you like to go to the science museum this Saturday?
-B: ___________________________",
+        prompt: "A: Would you like to go to the science museum this Saturday?\nB: ___________________________",
         opts: [
           "That sounds great! What time shall we meet?",
           "Yes, I went there last year.",
@@ -1049,8 +1018,7 @@ B: ___________________________",
         exp: "對方提出週末去博物館的邀約，自然回應是表達贊同並約時間。"
       },
       {
-        prompt: "A: Excuse me, how do I get to the train station from here?
-B: ___________________________",
+        prompt: "A: Excuse me, how do I get to the train station from here?\nB: ___________________________",
         opts: [
           "Go straight ahead and turn left at the bank.",
           "I missed the last train too.",
@@ -1060,8 +1028,7 @@ B: ___________________________",
         exp: "問路時應給予方向指引（直走並在銀行左轉）。"
       },
       {
-        prompt: "A: I'm really sorry I'm late. The traffic was terrible.
-B: ___________________________",
+        prompt: "A: I'm really sorry I'm late. The traffic was terrible.\nB: ___________________________",
         opts: [
           "Don't worry. We haven't started yet.",
           "You're welcome.",
@@ -1071,8 +1038,7 @@ B: ___________________________",
         exp: "對方道歉遲到時，自然回應為「沒關係，還沒開始」。"
       },
       {
-        prompt: "A: Could I try this jacket on in a medium size?
-B: ___________________________",
+        prompt: "A: Could I try this jacket on in a medium size?\nB: ___________________________",
         opts: [
           "Sure, the changing rooms are over there.",
           "No, it's raining outside.",
@@ -1082,8 +1048,7 @@ B: ___________________________",
         exp: "在商店詢問試穿尺寸，店員會引導去試衣間。"
       },
       {
-        prompt: "A: Do you mind if I open the window? It's a bit warm.
-B: ___________________________",
+        prompt: "A: Do you mind if I open the window? It's a bit warm.\nB: ___________________________",
         opts: [
           "Not at all. Go ahead.",
           "Yes, I closed it at noon.",
@@ -1093,8 +1058,7 @@ B: ___________________________",
         exp: "Do you mind if...? 問是否介意，回答 Not at all 表示一點也不介意、請便。"
       },
       {
-        prompt: "A: How often do you play badminton with your brother?
-B: ___________________________",
+        prompt: "A: How often do you play badminton with your brother?\nB: ___________________________",
         opts: [
           "Usually twice a week after school.",
           "For about forty minutes.",
@@ -1104,8 +1068,7 @@ B: ___________________________",
         exp: "How often 問頻率，以 twice a week（一週兩次）作答最恰當。"
       },
       {
-        prompt: "A: I passed my English test this morning!
-B: ___________________________",
+        prompt: "A: I passed my English test this morning!\nB: ___________________________",
         opts: [
           "Well done! You worked really hard for it.",
           "I'm sorry to hear that.",
@@ -1115,8 +1078,7 @@ B: ___________________________",
         exp: "聽到別人考過或有好消息，應給予祝賀與鼓勵。"
       },
       {
-        prompt: "A: What kind of food do you want for dinner tonight?
-B: ___________________________",
+        prompt: "A: What kind of food do you want for dinner tonight?\nB: ___________________________",
         opts: [
           "How about noodles or fried rice?",
           "At half past six.",
@@ -1318,7 +1280,7 @@ B: ___________________________",
             q: "5. What did Ben and his mum eat before walking home?",
             opts: [
               "Hot soy milk and egg pancakes",
-              " hamburgers and french fries",
+              "Hamburgers and french fries",
               "Ice cream and chocolate cake"
             ],
             ans: "Hot soy milk and egg pancakes",
@@ -1677,7 +1639,7 @@ B: ___________________________",
       },
       {
         title: "Preparing for a School English Speech",
-        text: "Next Friday, Clara has to give a two-minute speech in English class. She chose the topic "My Favourite Book" (1) ______ she loves reading stories every night. Yesterday evening, she practiced speaking in front (2) ______ her mirror so she wouldn't forget her words. At first, she spoke (3) ______ fast, so her brother told her to slow down and smile. Clara has already practiced three times, and she (4) ______ much more confident today. She plans to bring her book to class (5) ______ show the cover to her classmates. With enough practice, she hopes she (6) ______ do well on Friday.",
+        text: "Next Friday, Clara has to give a two-minute speech in English class. She chose the topic \"My Favourite Book\" (1) ______ she loves reading stories every night. Yesterday evening, she practiced speaking in front (2) ______ her mirror so she wouldn't forget her words. At first, she spoke (3) ______ fast, so her brother told her to slow down and smile. Clara has already practiced three times, and she (4) ______ much more confident today. She plans to bring her book to class (5) ______ show the cover to her classmates. With enough practice, she hopes she (6) ______ do well on Friday.",
         blanks: [
           { n: 1, opts: ["because", "although", "before"], ans: "because", exp: "選這個題目「因為」她每晚都喜歡看故事，用 because。" },
           { n: 2, opts: ["of", "at", "to"], ans: "of", exp: "固定搭配 in front of（在……前面）。" },
@@ -1785,11 +1747,19 @@ B: ___________________________",
       }
     ];
 
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     function buildExamQuestions(setId) {
       const questions = [];
       let qNum = 1;
 
-      // Part 1: 告示／短訊理解 (4題)
       for (let i = 0; i < 4; i++) {
         const item = NOTICE_POOL[(setId + i) % NOTICE_POOL.length];
         questions.push({
@@ -1805,7 +1775,6 @@ B: ___________________________",
         });
       }
 
-      // Part 2: 日常對話接龍 (4題)
       for (let i = 0; i < 4; i++) {
         const item = DIALOGUE_POOL[(setId * 2 + i) % DIALOGUE_POOL.length];
         questions.push({
@@ -1821,7 +1790,6 @@ B: ___________________________",
         });
       }
 
-      // Part 3: 短文閱讀測驗 (1篇短文 + 6題)
       const passageObj = READING_PASSAGES[(setId - 1) % READING_PASSAGES.length];
       passageObj.qs.forEach((rq, idx) => {
         questions.push({
@@ -1838,7 +1806,6 @@ B: ___________________________",
         });
       });
 
-      // Part 4: 篇章克漏字 (1篇挖空短文 + 6題)
       const clozeObj = CLOZE_PASSAGES[(setId - 1) % CLOZE_PASSAGES.length];
       clozeObj.blanks.forEach((b, idx) => {
         questions.push({
@@ -1858,7 +1825,6 @@ B: ___________________________",
       return questions;
     }
 
-    /* Speech helper */
     function sayWord(word) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
@@ -1868,7 +1834,6 @@ B: ___________________________",
       window.speechSynthesis.speak(u);
     }
 
-    /* Timer Logic */
     let sec = 0;
     let startSec = 0;
     let paused = false;
@@ -1931,7 +1896,6 @@ B: ___________________________",
     });
     initTimer();
 
-    /* Today's Summary Storage */
     function todayStorageKey() {
       const d = new Date();
       return `ket_log_${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
@@ -2004,7 +1968,6 @@ B: ___________________________",
       }
     });
 
-    /* Section Tabs */
     const tabVocab = document.getElementById("tabVocab");
     const tabExam = document.getElementById("tabExam");
     const vocabSection = document.getElementById("vocabSection");
@@ -2024,7 +1987,6 @@ B: ___________________________",
       vocabSection.classList.add("hide");
     });
 
-    /* A-Z Vocabulary Quiz */
     let pickedLetter = "ALL";
     let vQueue = [];
     let vIdx = 0;
@@ -2043,15 +2005,6 @@ B: ___________________________",
       });
       alphaGrid.appendChild(b);
     });
-
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
 
     function launchVocabQuiz() {
       const mode = document.getElementById("vocabModeSel").value;
@@ -2216,7 +2169,6 @@ B: ___________________________",
       document.getElementById("vocabSetupPanel").classList.remove("hide");
     });
 
-    /* 10 KET Mock Exams */
     let currentExamSet = null;
     let currentExamQs = [];
     let examDone = false;
