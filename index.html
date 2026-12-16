@@ -37,9 +37,9 @@
     body {
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
     }
 
     /* Top Summary & Timer Bar */
@@ -329,7 +329,7 @@
     /* Mock Exam Grid */
     .exam-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
       gap: 12px;
     }
 
@@ -407,8 +407,8 @@
       color: var(--accent);
       border: 1px solid #99f6e4;
       border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 0.82rem;
+      padding: 3px 11px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -421,11 +421,11 @@
 
     .opt-btn {
       text-align: left;
-      padding: 12px 15px;
+      padding: 11px 14px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
       background: #fff;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
       color: var(--text);
@@ -475,7 +475,59 @@
       color: var(--bad);
     }
 
-    /* Full Mock Paper Items */
+    /* KET Realistic Exam Sections */
+    .part-banner {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 20px 0 12px;
+    }
+
+    .part-banner h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .part-banner p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .notice-box {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 8px 0 10px;
+      font-size: 0.95rem;
+      color: #1e293b;
+      white-space: pre-line;
+    }
+
+    .passage-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 10px 0 14px;
+    }
+
+    .passage-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .passage-text {
+      font-size: 0.97rem;
+      color: #0f172a;
+      line-height: 1.75;
+    }
+
     .paper-q {
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -494,7 +546,7 @@
 
     .paper-opts {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 8px;
       margin-top: 10px;
     }
@@ -629,7 +681,7 @@
     <section class="hero-card">
       <div>
         <h1>Cambridge KET (A2) 單字測驗 &amp; 模擬檢定</h1>
-        <p>專為 KET 程度設計：A–Z 單字卡/選擇/拼字練習、10 回 20 題主題模擬檢定、全程計時與今日練習紀錄。</p>
+        <p>A–Z 單字測驗＋10 回 20 題仿真檢定（告示短訊、日常對話接龍、短文閱讀測驗、篇章克漏字）、全程計時與今日練習紀錄。</p>
       </div>
       <div style="font-size:0.86rem;background:rgba(255,255,255,0.16);padding:8px 14px;border-radius:12px;">
         今日總時長：<strong id="topTotalMin">0 分</strong>
@@ -644,7 +696,7 @@
       </button>
       <button id="tabExam" class="nav-tab" type="button">
         <div class="tab-title">2. KET 模擬檢定（10 回 × 20 題）</div>
-        <div class="tab-sub">10 回 KET 情境模擬卷，交卷後附逐題解析與分數統計</div>
+        <div class="tab-sub">告示短訊・日常對話・短文閱讀・篇章克漏字，交卷附解析</div>
       </button>
     </div>
 
@@ -712,7 +764,7 @@
       <div class="panel" id="examListPanel">
         <div class="panel-head">
           <h2>KET 模擬檢定（共 10 回，每回 20 題）</h2>
-          <span style="font-size:0.85rem;color:var(--muted);">包含中翻英、情境克漏字、英文釋義與拼字</span>
+          <span style="font-size:0.85rem;color:var(--muted);">告示短訊(4)・日常對話(4)・短文閱讀(6)・篇章克漏字(6)</span>
         </div>
         <div id="examGrid" class="exam-grid"></div>
       </div>
@@ -728,7 +780,7 @@
 
         <div id="paperQuestions"></div>
 
-        <div style="margin-top:18px;">
+        <div style="margin-top:20px;display:flex;gap:12px;align-items:center;">
           <button id="gradeExamBtn" class="btn btn-primary" type="button">交卷看解析</button>
         </div>
       </div>
@@ -863,106 +915,947 @@
       { w: "zero", p: "n.", zh: "零", def: "the number 0" }
     ];
 
-    /* 10 KET Mock Exam Sets (20 questions each) */
+    /* =========================================================
+       10 KET MOCK EXAM SETS (20 QUESTIONS EACH)
+       Structure per set (total = 20 questions):
+       - Part 1 (Q1–Q4): 告示／短訊理解 (4題)
+       - Part 2 (Q5–Q8): 日常對話接龍 (4題)
+       - Part 3 (Q9–Q14): 短文閱讀測驗 - 80~120字短文 + Right/Wrong/Doesn't say & 選擇 (6題)
+       - Part 4 (Q15–Q20): 篇章克漏字 - 同一篇文章挖空6題考介系詞/時態/連接詞/單字搭配 (6題)
+       ========================================================= */
     const EXAM_SETS = [
-      { id: 1, title: "第 1 回：旅行與機場車站", desc: "航班、月台、護照與旅遊對話" },
-      { id: 2, title: "第 2 回：餐廳點餐與美食", desc: "餐點、食材、服務與口味形容" },
-      { id: 3, title: "第 3 回：學校生活與學習", desc: "科目、圖書館、課表與制服" },
-      { id: 4, title: "第 4 回：購物與付款", desc: "價格、收據、錢包與服飾" },
-      { id: 5, title: "第 5 回：健康與醫療", desc: "藥局、看病、檢查與身體狀況" },
-      { id: 6, title: "第 6 回：休閒娛樂與嗜好", desc: "音樂會、劇院、體育場與興趣" },
-      { id: 7, title: "第 7 回：居家與鄰里", desc: "家具、廚房、冰箱與鄰居互動" },
-      { id: 8, title: "第 8 回：天氣與自然地理", desc: "四季、氣候、高山、島嶼與村莊" },
-      { id: 9, title: "第 9 回：交通與城市生活", desc: "腳踏車、橋樑、擁擠街道與方向" },
-      { id: 10, title: "第 10 回：KET 全真綜合檢定", desc: "跨主題 20 題綜合模擬測驗" }
+      { id: 1, title: "第 1 回：旅行與週末計畫", desc: "火車延誤短訊・車站問答・京都小旅行短文・旅遊準備克漏字" },
+      { id: 2, title: "第 2 回：學校社團與課程", desc: "社團通知・借書對話・學校戲劇社短文・開學日誌克漏字" },
+      { id: 3, title: "第 3 回：美食餐廳與點餐", desc: "餐廳訂位紙條・點餐應答・夜市美食短文・烘焙坊體驗克漏字" },
+      { id: 4, title: "第 4 回：購物商店與折扣", desc: "特價告示・退換貨對話・假日市集短文・網購經驗克漏字" },
+      { id: 5, title: "第 5 回：健康運動與作息", desc: "游泳池告示・看病提議・晨跑習慣短文・健康生活克漏字" },
+      { id: 6, title: "第 6 回：家庭生活與居家", desc: "家人留言條・家務分工對話・搬新家短文・週末大掃除克漏字" },
+      { id: 7, title: "第 7 回：天氣季節與戶外", desc: "露營提醒簡訊・天氣提議・山區健行短文・四季旅遊克漏字" },
+      { id: 8, title: "第 8 回：城市生活與交通", desc: "公車改道公告・問路應答・單車城市短文・通勤日常克漏字" },
+      { id: 9, title: "第 9 回：興趣嗜好與藝文", desc: "音樂會票務簡訊・邀約回應・攝影社短文・學吉他克漏字" },
+      { id: 10, title: "第 10 回：KET 全真綜合檢定", desc: "生活公告・情境對話・暑期營隊短文・成長故事克漏字" }
     ];
 
-    const CLOZE_SENTENCES = [
-      { q: "Please have your ______ and ticket ready at the airport.", ans: "passport", opts: ["passport", "receipt", "sandwich", "fridge"], exp: "出入境或機場報到需出示護照（passport）。" },
-      { q: "The train to Oxford leaves from ______ 2.", ans: "platform", opts: ["platform", "stadium", "pharmacy", "kitchen"], exp: "搭火車要在月台（platform）等車。" },
-      { q: "Could I ______ your pen for a minute?", ans: "borrow", opts: ["borrow", "arrive", "invite", "describe"], exp: "向他人借用物品用 borrow。" },
-      { q: "Keep the ______ in case you need to exchange the shirt.", ans: "receipt", opts: ["receipt", "envelope", "luggage", "necklace"], exp: "換貨或退貨通常需要憑收據（receipt）。" },
-      { q: "The market was too ______ on Sunday morning.", ans: "crowded", opts: ["crowded", "quiet", "hungry", "nervous"], exp: "人潮很多形容為 crowded（擁擠的）。" },
-      { q: "Take an ______ because it might rain this afternoon.", ans: "umbrella", opts: ["umbrella", "keyboard", "onion", "orchestra"], exp: "下雨天帶雨傘（umbrella）。" },
-      { q: "We keep milk and fruit in the ______.", ans: "fridge", opts: ["fridge", "bridge", "theatre", "village"], exp: "冷藏食材放在冰箱（fridge）。" },
-      { q: "You can buy medicine at the ______ down the street.", ans: "pharmacy", opts: ["pharmacy", "museum", "stadium", "airport"], exp: "買藥要去藥局（pharmacy）。" },
-      { q: "Write the address on the front of the ______.", ans: "envelope", opts: ["envelope", "uniform", "wallet", "timetable"], exp: "寄信地址寫在信封（envelope）上。" },
-      { q: "All students wear a school ______ here.", ans: "uniform", opts: ["uniform", "passenger", "century", "quarter"], exp: "學校規定穿的服裝是制服（uniform）。" },
-      { q: "The ______ brought our drinks and menus to the table.", ans: "waiter", opts: ["waiter", "journalist", "tourist", "neighbour"], exp: "餐廳送餐服務的店員是服務生（waiter）。" },
-      { q: "Let's check the bus ______ to see when the next one comes.", ans: "timetable", opts: ["timetable", "furniture", "vegetable", "yoghurt"], exp: "查公車發車時間要看時刻表（timetable）。" }
+    const NOTICE_POOL = [
+      {
+        notice: "【簡訊 from Leo】
+Hi Sam, the 4:30 bus is full today. I'm taking the 4:45 train instead. Meet me outside the station!",
+        q: "What is Leo doing now?",
+        opts: [
+          "He is going by train instead of bus.",
+          "He is waiting inside the bus station.",
+          "He will arrive at 4:30 sharp."
+        ],
+        ans: "He is going by train instead of bus.",
+        exp: "簡訊提到公車客滿，Leo 改搭 4:45 的火車，並在車站外會合。"
+      },
+      {
+        notice: "【圖書館告示】
+Quiet Study Room
+No food or drinks allowed. Please return all books by Friday evening.",
+        q: "What does this notice tell students?",
+        opts: [
+          "You cannot eat or drink in this room.",
+          "Books can only be read on Fridays.",
+          "The study room is closed until Friday."
+        ],
+        ans: "You cannot eat or drink in this room.",
+        exp: "No food or drinks allowed 表示此區禁止飲食。"
+      },
+      {
+        notice: "【商店紙條】
+Sorry, the shop will open 30 minutes late today (at 10:30 a.m.) because of a delivery.",
+        q: "When can customers go inside today?",
+        opts: [
+          "From 10:30 a.m.",
+          "At 10:00 a.m. as usual",
+          "After 3:30 p.m."
+        ],
+        ans: "From 10:30 a.m.",
+        exp: "原本 10 點開門，延後 30 分鐘，所以今天 10:30 a.m. 才營業。"
+      },
+      {
+        notice: "【運動中心公告】
+Swimming pool closes at 6:00 p.m. on Sundays for cleaning. Last entry is 5:15 p.m.",
+        q: "On Sundays, what must swimmers remember?",
+        opts: [
+          "You cannot enter after 5:15 p.m.",
+          "The pool is closed all day Sunday.",
+          "Cleaning finishes at 5:15 p.m."
+        ],
+        ans: "You cannot enter after 5:15 p.m.",
+        exp: "Last entry is 5:15 p.m. 意思是最後入場時間為下午 5:15。"
+      },
+      {
+        notice: "【家人便條】
+Mom — I've already walked Max and done my homework. Dinner is in the fridge. Back at 8!",
+        q: "What has the writer already finished?",
+        opts: [
+          "Walking the dog and doing homework",
+          "Cooking dinner for the family",
+          "Coming home at 8 o'clock"
+        ],
+        ans: "Walking the dog and doing homework",
+        exp: "already walked Max and done my homework 表示已經遛狗並寫完作業。"
+      },
+      {
+        notice: "【學校社團通知】
+Music Club practice moved from Room 202 to the Hall today because the piano is being fixed.",
+        q: "Why is practice in the Hall today?",
+        opts: [
+          "Someone is repairing the piano.",
+          "There is a concert for parents.",
+          "Room 202 is too small for everyone."
+        ],
+        ans: "Someone is repairing the piano.",
+        exp: "because the piano is being fixed 說明是因為鋼琴正在修理。"
+      },
+      {
+        notice: "【露營領隊簡訊】
+Bring warm jackets tonight! It will be windy and around 12°C up on the hill.",
+        q: "What advice does the message give?",
+        opts: [
+          "Wear warm clothes for cold, windy weather.",
+          "Leave your jacket in the tent.",
+          "Bring sunglasses because it will be 30°C."
+        ],
+        ans: "Wear warm clothes for cold, windy weather.",
+        exp: "晚上山上起風且約 12°C，提醒大家帶保暖外套。"
+      },
+      {
+        notice: "【咖啡廳優惠牌】
+Buy any sandwich before 11:00 a.m. and get a small coffee for free!",
+        q: "How can you get a free small coffee?",
+        opts: [
+          "Order a sandwich in the morning before 11.",
+          "Buy two coffees at any time of day.",
+          "Visit the café after lunch."
+        ],
+        ans: "Order a sandwich in the morning before 11.",
+        exp: "11 點前買任一款三明治可免費獲贈小杯咖啡。"
+      }
+    ];
+
+    const DIALOGUE_POOL = [
+      {
+        prompt: "A: Would you like to go to the science museum this Saturday?
+B: ___________________________",
+        opts: [
+          "That sounds great! What time shall we meet?",
+          "Yes, I went there last year.",
+          "It's on Green Street."
+        ],
+        ans: "That sounds great! What time shall we meet?",
+        exp: "對方提出週末去博物館的邀約，自然回應是表達贊同並約時間。"
+      },
+      {
+        prompt: "A: Excuse me, how do I get to the train station from here?
+B: ___________________________",
+        opts: [
+          "Go straight ahead and turn left at the bank.",
+          "I missed the last train too.",
+          "It costs two dollars."
+        ],
+        ans: "Go straight ahead and turn left at the bank.",
+        exp: "問路時應給予方向指引（直走並在銀行左轉）。"
+      },
+      {
+        prompt: "A: I'm really sorry I'm late. The traffic was terrible.
+B: ___________________________",
+        opts: [
+          "Don't worry. We haven't started yet.",
+          "You're welcome.",
+          "Yes, I like driving."
+        ],
+        ans: "Don't worry. We haven't started yet.",
+        exp: "對方道歉遲到時，自然回應為「沒關係，還沒開始」。"
+      },
+      {
+        prompt: "A: Could I try this jacket on in a medium size?
+B: ___________________________",
+        opts: [
+          "Sure, the changing rooms are over there.",
+          "No, it's raining outside.",
+          "I bought it yesterday."
+        ],
+        ans: "Sure, the changing rooms are over there.",
+        exp: "在商店詢問試穿尺寸，店員會引導去試衣間。"
+      },
+      {
+        prompt: "A: Do you mind if I open the window? It's a bit warm.
+B: ___________________________",
+        opts: [
+          "Not at all. Go ahead.",
+          "Yes, I closed it at noon.",
+          "It's ten past three."
+        ],
+        ans: "Not at all. Go ahead.",
+        exp: "Do you mind if...? 問是否介意，回答 Not at all 表示一點也不介意、請便。"
+      },
+      {
+        prompt: "A: How often do you play badminton with your brother?
+B: ___________________________",
+        opts: [
+          "Usually twice a week after school.",
+          "For about forty minutes.",
+          "In the sports center."
+        ],
+        ans: "Usually twice a week after school.",
+        exp: "How often 問頻率，以 twice a week（一週兩次）作答最恰當。"
+      },
+      {
+        prompt: "A: I passed my English test this morning!
+B: ___________________________",
+        opts: [
+          "Well done! You worked really hard for it.",
+          "I'm sorry to hear that.",
+          "Where did you put it?"
+        ],
+        ans: "Well done! You worked really hard for it.",
+        exp: "聽到別人考過或有好消息，應給予祝賀與鼓勵。"
+      },
+      {
+        prompt: "A: What kind of food do you want for dinner tonight?
+B: ___________________________",
+        opts: [
+          "How about noodles or fried rice?",
+          "At half past six.",
+          "With my parents."
+        ],
+        ans: "How about noodles or fried rice?",
+        exp: "詢問想吃什麼食物，可提出餐點建議。"
+      }
+    ];
+
+    const READING_PASSAGES = [
+      {
+        title: "Mia's Weekend Trip to Tainan",
+        text: "Last Saturday, Mia took the high-speed train from Taichung to Tainan with her parents. They stayed near the old streets so they could walk to famous snack shops in the morning. Mia loved the warm fish soup and mango shaved ice, though her dad thought the mango ice was a bit too sweet. On Sunday afternoon, they visited a history museum and bought postcards for Mia's classmates. Mia wanted to visit the beach too, but it started raining around three o'clock, so they went to a cozy bookshop instead. They returned home by train at eight in the evening.",
+        qs: [
+          {
+            q: "1. Mia traveled to Tainan by car with her family.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Wrong",
+            exp: "文章第一句寫 took the high-speed train（搭高鐵），不是開車。"
+          },
+          {
+            q: "2. Mia's father liked the mango shaved ice less than Mia did.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Right",
+            exp: "Mia 很喜歡芒果冰，但爸爸覺得太甜（too sweet）。"
+          },
+          {
+            q: "3. The museum tickets were half price on Sunday.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Doesn't say",
+            exp: "短文只提到週日下午去歷史博物館買明信片，未提及票價折扣。"
+          },
+          {
+            q: "4. Why did Mia and her family go to a bookshop on Sunday afternoon?",
+            opts: [
+              "Because it began to rain at three o'clock.",
+              "Because the museum was closed all day.",
+              "Because they wanted to buy train tickets."
+            ],
+            ans: "Because it began to rain at three o'clock.",
+            exp: "文中說明三點左右開始下雨，於是改去書店。"
+          },
+          {
+            q: "5. Where did they stay during the trip?",
+            opts: [
+              "Near the old streets",
+              "Right next to the beach",
+              "Inside the museum"
+            ],
+            ans: "Near the old streets",
+            exp: "第二句提到 They stayed near the old streets。"
+          },
+          {
+            q: "6. What time did they get back home on Sunday?",
+            opts: ["At 8:00 p.m.", "At 3:00 p.m.", "At 6:00 a.m."],
+            ans: "At 8:00 p.m.",
+            exp: "最後一句寫 returned home by train at eight in the evening。"
+          }
+        ]
+      },
+      {
+        title: "Joining the School Robotics Club",
+        text: "When Daniel started seventh grade in September, he didn't know many people at his new school. During the club fair, he stopped by the Robotics Club table and watched students build small cars that could follow black lines on the floor. The club meets every Wednesday from 4:00 p.m. to 5:30 p.m. in the science lab. At first, Daniel was nervous about coding, so Mr. Lin, the club teacher, paired him with an eighth-grade student named Chloe. Chloe patiently showed him how to test sensors. Now Daniel can program a robot to turn around a corner, and he is preparing for a city competition next month.",
+        qs: [
+          {
+            q: "1. Daniel joined the Robotics Club before school started in September.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Wrong",
+            exp: "九月開學進入七年級後，在社團博覽會看到機器人社攤位才加入。"
+          },
+          {
+            q: "2. Robotics Club meets once a week after school.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Right",
+            exp: "每週三下午 4:00 到 5:30 在科學實驗室集會，屬於放學後一週一次。"
+          },
+          {
+            q: "3. Chloe won first prize in last year's city competition.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Doesn't say",
+            exp: "文章未提到 Chloe 去年比賽是否得獎。"
+          },
+          {
+            q: "4. How did Chloe help Daniel at the beginning?",
+            opts: [
+              "She taught him how to test sensors patiently.",
+              "She built all his cars for him.",
+              "She lent him money for materials."
+            ],
+            ans: "She taught him how to test sensors patiently.",
+            exp: "文中寫 Chloe patiently showed him how to test sensors。"
+          },
+          {
+            q: "5. What can the small cars in the club do?",
+            opts: [
+              "Follow black lines on the floor",
+              "Fly across the classroom",
+              "Cook lunch for members"
+            ],
+            ans: "Follow black lines on the floor",
+            exp: "第二句提到 build small cars that could follow black lines on the floor。"
+          },
+          {
+            q: "6. What is Daniel getting ready for next month?",
+            opts: [
+              "A city competition",
+              "A summer camping trip",
+              "A piano exam"
+            ],
+            ans: "A city competition",
+            exp: "最後一句寫 he is preparing for a city competition next month。"
+          }
+        ]
+      },
+      {
+        title: "A Day at Green Valley Farm",
+        text: "Last month, our class went on a school trip to Green Valley Farm, which is about forty minutes outside the city. The farmer, Mrs. Chen, showed us how to pick ripe strawberries without hurting the plants. We also fed carrots to friendly goats and watched sheepdogs help move sheep into another field. For lunch, we sat under big trees and ate sandwiches we brought from home. Before leaving, everyone washed their hands and bought a bottle of fresh farm milk. It was tiring, but all of us agreed it was the best trip of the term.",
+        qs: [
+          {
+            q: "1. Green Valley Farm is right in the center of the city.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Wrong",
+            exp: "文章第一句說農場在城市外約四十分鐘車程處，不是市中心。"
+          },
+          {
+            q: "2. Students brought their own lunch to eat at the farm.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Right",
+            exp: "文中提到 ate sandwiches we brought from home。"
+          },
+          {
+            q: "3. A bottle of farm milk cost fifty dollars.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Doesn't say",
+            exp: "文章沒有提到鮮奶的價格。"
+          },
+          {
+            q: "4. What animals ate carrots given by the students?",
+            opts: ["Goats", "Sheepdogs", "Horses"],
+            ans: "Goats",
+            exp: "文中寫 fed carrots to friendly goats。"
+          },
+          {
+            q: "5. What did Mrs. Chen teach the class to do?",
+            opts: [
+              "Pick ripe strawberries carefully",
+              "Drive a tractor",
+              "Bake bread in an oven"
+            ],
+            ans: "Pick ripe strawberries carefully",
+            exp: "第二句提到 how to pick ripe strawberries without hurting the plants。"
+          },
+          {
+            q: "6. How did the students feel about the trip overall?",
+            opts: [
+              "Tired, yet very happy with it",
+              "Bored and ready to leave early",
+              "Angry because it rained"
+            ],
+            ans: "Tired, yet very happy with it",
+            exp: "最後一句說雖然累，但大家都認為是這學期最好的旅程。"
+          }
+        ]
+      },
+      {
+        title: "Shopping at the Sunday Morning Market",
+        text: "Every Sunday at 8:00 a.m., a lively outdoor market opens near the city park. Ben goes there with his mum to buy fresh fruit, homemade bread, and flowers for the table. Last Sunday, Ben bought a small ceramic mug with a cat on it using his pocket money. His mum found a warm wool scarf that was on sale for half price because winter was coming. They also stopped for hot soy milk and egg pancakes before walking home. Ben likes the market because the sellers are friendly and there is always something new to see.",
+        qs: [
+          {
+            q: "1. The outdoor market opens at eight in the morning on Sundays.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Right",
+            exp: "文章第一句寫 Every Sunday at 8:00 a.m., a lively outdoor market opens。"
+          },
+          {
+            q: "2. Ben bought the ceramic mug with money his mum gave him on the spot.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Wrong",
+            exp: "文中寫 using his pocket money（用他自己的零用錢買的）。"
+          },
+          {
+            q: "3. It was snowing when Ben and his mum walked home.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Doesn't say",
+            exp: "短文只提到因為冬天快到了圍巾打對折，沒有提到回家時下雪。"
+          },
+          {
+            q: "4. Why was the wool scarf half price?",
+            opts: [
+              "Because it was on sale for the coming winter.",
+              "Because it had a small hole on the side.",
+              "Because Ben bought three scarves together."
+            ],
+            ans: "Because it was on sale for the coming winter.",
+            exp: "文中說明 was on sale for half price because winter was coming。"
+          },
+          {
+            q: "5. What did Ben and his mum eat before walking home?",
+            opts: [
+              "Hot soy milk and egg pancakes",
+              " hamburgers and french fries",
+              "Ice cream and chocolate cake"
+            ],
+            ans: "Hot soy milk and egg pancakes",
+            exp: "倒數第二句提到 stopped for hot soy milk and egg pancakes。"
+          },
+          {
+            q: "6. Why does Ben enjoy visiting the market?",
+            opts: [
+              "The sellers are friendly and there are new things to see.",
+              "It is right next to his school.",
+              "Everything there is free."
+            ],
+            ans: "The sellers are friendly and there are new things to see.",
+            exp: "最後一句說明因為攤販友善且總有新鮮事可看。"
+          }
+        ]
+      },
+      {
+        title: "Morning Jogging by the River",
+        text: "Two months ago, Grace decided to start jogging along the river path three mornings a week. At first, waking up at 6:15 a.m. was really hard, especially when she stayed up late reading. She put on comfortable running shoes and started by walking and jogging slowly for twenty minutes. Now she can run for forty minutes without stopping. Grace loves watching the sunrise over the water and listening to birds in the trees. Since she started exercising regularly, she sleeps better at night and feels much more energetic during classes.",
+        qs: [
+          {
+            q: "1. Grace started jogging by the river three times a week two months ago.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Right",
+            exp: "第一句寫 Two months ago, Grace decided to start jogging... three mornings a week。"
+          },
+          {
+            q: "2. Grace ran for forty minutes on her very first morning.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Wrong",
+            exp: "一開始是慢走與慢跑二十分鐘，現在才能連續跑四十分鐘。"
+          },
+          {
+            q: "3. Grace paid for a running coach at the river park.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Doesn't say",
+            exp: "短文未提及她有請跑步教練。"
+          },
+          {
+            q: "4. What does Grace enjoy seeing and hearing by the river?",
+            opts: [
+              "The sunrise over the water and birds in the trees",
+              "Boats racing and loud music",
+              "Snow on the mountains"
+            ],
+            ans: "The sunrise over the water and birds in the trees",
+            exp: "倒數第二句提到 watching the sunrise over the water and listening to birds。"
+          },
+          {
+            q: "5. What changed for Grace after exercising regularly?",
+            opts: [
+              "She sleeps better and has more energy in class.",
+              "She no longer has to do homework.",
+              "She moved closer to the river."
+            ],
+            ans: "She sleeps better and has more energy in class.",
+            exp: "最後一句寫 sleeps better at night and feels much more energetic during classes。"
+          },
+          {
+            q: "6. When was waking up especially difficult for Grace at the beginning?",
+            opts: [
+              "When she went to bed late reading",
+              "On rainy weekends",
+              "During school holidays"
+            ],
+            ans: "When she went to bed late reading",
+            exp: "第二句提到 especially when she stayed up late reading。"
+          }
+        ]
+      },
+      {
+        title: "Moving into a New Apartment",
+        text: "Last Friday, Lucas's family moved into a brighter apartment on the fifth floor. There is a lift in the building, which makes carrying heavy boxes much easier. Lucas's new bedroom has a big window looking out at a small park, so he gets plenty of morning light. His parents asked him to unpack his books and clothes first, while they set up the dining table and sofa. Although there are still boxes in the living room, Lucas already likes his new room because it is quieter than his old one near the busy road.",
+        qs: [
+          {
+            q: "1. Lucas's new apartment is on the fifth floor and has a lift.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Right",
+            exp: "前兩句說明在五樓且大樓有電梯（lift）。"
+          },
+          {
+            q: "2. All the boxes in the living room were unpacked on Friday.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Wrong",
+            exp: "最後一句寫 Although there are still boxes in the living room（客廳還有箱子）。"
+          },
+          {
+            q: "3. Lucas's parents paid more than they expected for the apartment.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Doesn't say",
+            exp: "文章沒有提到租金或房價相關資訊。"
+          },
+          {
+            q: "4. What can Lucas see from his new bedroom window?",
+            opts: [
+              "A small park",
+              "A train station",
+              "A big supermarket"
+            ],
+            ans: "A small park",
+            exp: "第三句寫 a big window looking out at a small park。"
+          },
+          {
+            q: "5. What did Lucas need to unpack first?",
+            opts: [
+              "His books and clothes",
+              "Kitchen plates and pots",
+              "His dad's tools"
+            ],
+            ans: "His books and clothes",
+            exp: "第四句提到 unpack his books and clothes first。"
+          },
+          {
+            q: "6. Why does Lucas already like his new room?",
+            opts: [
+              "It is quieter than his old room by the busy road.",
+              "It has its own swimming pool.",
+              "It is smaller and darker."
+            ],
+            ans: "It is quieter than his old room by the busy road.",
+            exp: "最後一句說明比以前靠近繁忙馬路的房間更安靜。"
+          }
+        ]
+      },
+      {
+        title: "Hiking to Pine Lake",
+        text: "Early on Saturday morning, Hannah and her cousin Alex drove to the foot of Mount Green to hike to Pine Lake. The trail took about an hour and a half to climb, and it was steep in some places. Along the way, they saw colourful wild flowers and took photos of a small waterfall. When they reached the lake, the water was calm and clear, so they sat on a rock and ate apples and sandwiches. They brought plenty of water and wore hats to stay cool under the warm sun. They got back to the car before dark.",
+        qs: [
+          {
+            q: "1. The hike up to Pine Lake took about ninety minutes.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Right",
+            exp: "about an hour and a half（一個半小時）即為 90 分鐘。"
+          },
+          {
+            q: "2. Hannah and Alex swam across Pine Lake after lunch.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Wrong",
+            exp: "文中只說坐在石頭上吃蘋果和三明治，沒有提到游泳。"
+          },
+          {
+            q: "3. Alex bought his hiking boots in Japan.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Doesn't say",
+            exp: "短文未提及登山鞋的購買地點。"
+          },
+          {
+            q: "4. What did they see and photograph on the way up?",
+            opts: [
+              "Colourful wild flowers and a small waterfall",
+              "Monkeys in trees and a museum",
+              "A train bridge and a lighthouse"
+            ],
+            ans: "Colourful wild flowers and a small waterfall",
+            exp: "第三句寫 saw colourful wild flowers and took photos of a small waterfall。"
+          },
+          {
+            q: "5. How did they protect themselves from the warm sun?",
+            opts: [
+              "By bringing plenty of water and wearing hats",
+              "By staying indoors all morning",
+              "By taking a taxi to the top"
+            ],
+            ans: "By bringing plenty of water and wearing hats",
+            exp: "倒數第二句說明帶了充足的水並戴帽子。"
+          },
+          {
+            q: "6. When did they return to their car?",
+            opts: [
+              "Before it got dark",
+              "At midnight",
+              "The next morning"
+            ],
+            ans: "Before it got dark",
+            exp: "最後一句寫 got back to the car before dark。"
+          }
+        ]
+      },
+      {
+        title: "Starting the School Photography Club",
+        text: "This term, Oscar started a Photography Club for students who like taking pictures with cameras or phones. Every Thursday at lunchtime, twelve members meet in the art room to share their favourite photos from the week. Oscar teaches simple tips about light and angles so pictures don't look blurry. Last week, they took photos around the school garden and held a small display on the noticeboard. Oscar hopes the club will make a photo book at the end of the year to remember their school memories.",
+        qs: [
+          {
+            q: "1. Twelve students meet in the art room every Thursday at lunchtime.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Right",
+            exp: "第二句寫 Every Thursday at lunchtime, twelve members meet in the art room。"
+          },
+          {
+            q: "2. Members are not allowed to use their phones in the club.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Wrong",
+            exp: "第一句寫 taking pictures with cameras or phones（可用相機或手機）。"
+          },
+          {
+            q: "3. The school bought ten new cameras for the club.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Doesn't say",
+            exp: "文章未提到學校買了新相機。"
+          },
+          {
+            q: "4. What tips does Oscar share with members?",
+            opts: [
+              "Simple tips about light and angles",
+              "How to edit videos for TV",
+              "How to paint oil portraits"
+            ],
+            ans: "Simple tips about light and angles",
+            exp: "第三句提到 teaches simple tips about light and angles。"
+          },
+          {
+            q: "5. Where did the club show their garden photos last week?",
+            opts: [
+              "On the noticeboard",
+              "In a city newspaper",
+              "On the gym wall"
+            ],
+            ans: "On the noticeboard",
+            exp: "第四句寫 held a small display on the noticeboard。"
+          },
+          {
+            q: "6. What does Oscar hope to make at the end of the year?",
+            opts: [
+              "A photo book",
+              "A short film",
+              "A school magazine"
+            ],
+            ans: "A photo book",
+            exp: "最後一句寫 hopes the club will make a photo book at the end of the year。"
+          }
+        ]
+      },
+      {
+        title: "Visiting the City Science Camp",
+        text: "During the summer holiday, Chloe spent four days at the City Science Camp with her friend Nora. In the morning, they listened to fun talks about space and stars, and in the afternoon, they did hands-on experiments. Their favourite activity was building a small paper bridge to see how many coins it could hold. At night, they stayed in camp cabins and played board games with other campers. On the last day, each group gave a short presentation. Chloe made new friends and learned how to work as a team.",
+        qs: [
+          {
+            q: "1. Chloe attended the science camp for four days during summer holiday.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Right",
+            exp: "第一句寫 spent four days at the City Science Camp during the summer holiday。"
+          },
+          {
+            q: "2. Campers spent the afternoons sleeping in their cabins.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Wrong",
+            exp: "下午是做動手實驗（did hands-on experiments），晚上才回小木屋。"
+          },
+          {
+            q: "3. The camp fee included a free tablet for every student.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Doesn't say",
+            exp: "短文沒有提到營隊費用或贈送平板。"
+          },
+          {
+            q: "4. What was Chloe and Nora's favourite activity?",
+            opts: [
+              "Building a paper bridge to test how many coins it held",
+              "Swimming in the sea",
+              "Cooking dinner for teachers"
+            ],
+            ans: "Building a paper bridge to test how many coins it held",
+            exp: "第三句說明最喜歡做紙橋測試能放幾枚硬幣。"
+          },
+          {
+            q: "5. What did campers do at night?",
+            opts: [
+              "Stayed in cabins and played board games",
+              "Went shopping in the city",
+              "Took a night train home"
+            ],
+            ans: "Stayed in cabins and played board games",
+            exp: "第四句寫 stayed in camp cabins and played board games。"
+          },
+          {
+            q: "6. What happened on the final day?",
+            opts: [
+              "Each group gave a short presentation.",
+              "It rained all afternoon.",
+              "The camp was extended by two days."
+            ],
+            ans: "Each group gave a short presentation.",
+            exp: "倒數第二句寫 On the last day, each group gave a short presentation。"
+          }
+        ]
+      },
+      {
+        title: "Baking Cookies at Grandma's House",
+        text: "Last Sunday afternoon, Ethan visited his grandma to bake oatmeal cookies for his dad's birthday. First, Grandma showed him how to measure the flour, sugar, and butter carefully. Ethan mixed everything in a big bowl and added raisins and chocolate chips. While the cookies baked in the oven for twelve minutes, the kitchen smelled wonderful. Ethan packed them in a blue tin box with a birthday card he drew himself. His dad smiled widely when he opened the box that evening.",
+        qs: [
+          {
+            q: "1. Ethan baked oatmeal cookies for his dad's birthday last Sunday.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Right",
+            exp: "第一句寫 visited his grandma to bake oatmeal cookies for his dad's birthday。"
+          },
+          {
+            q: "2. The cookies stayed in the oven for forty-five minutes.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Wrong",
+            exp: "文中寫 baked in the oven for twelve minutes（烤了十二分鐘）。"
+          },
+          {
+            q: "3. Grandma bought the blue tin box at a department store.",
+            opts: ["Right", "Wrong", "Doesn't say"],
+            ans: "Doesn't say",
+            exp: "短文沒有提到鐵盒是在哪裡買的。"
+          },
+          {
+            q: "4. What did Ethan add after mixing the main ingredients?",
+            opts: [
+              "Raisins and chocolate chips",
+              "Fresh strawberries and honey",
+              "Cheese and black pepper"
+            ],
+            ans: "Raisins and chocolate chips",
+            exp: "第三句寫 added raisins and chocolate chips。"
+          },
+          {
+            q: "5. What did Ethan put inside the tin box with the cookies?",
+            opts: [
+              "A birthday card he drew himself",
+              "A new pair of socks",
+              "A concert ticket"
+            ],
+            ans: "A birthday card he drew himself",
+            exp: "第五句提到 packed them in a blue tin box with a birthday card he drew himself。"
+          },
+          {
+            q: "6. How did Ethan's dad react that evening?",
+            opts: [
+              "He smiled widely when he opened the box.",
+              "He said he didn't like oatmeal.",
+              "He went to sleep right away."
+            ],
+            ans: "He smiled widely when he opened the box.",
+            exp: "最後一句寫 His dad smiled widely when he opened the box that evening。"
+          }
+        ]
+      }
+    ];
+
+    const CLOZE_PASSAGES = [
+      {
+        title: "Helping Out at a Community Garden",
+        text: "Every Saturday morning, Kevin volunteers at a small community garden near his house. Last week, he arrived (1) ______ 8:30 a.m. because there were many weeds to pull. He put on his gardening gloves (2) ______ started working with two neighbours. Although the sun was bright, a cool breeze (3) ______ blowing, so they didn't feel too hot. After two hours, they watered the young tomato plants and (4) ______ some rubbish near the gate. Kevin really enjoys spending time outdoors (5) ______ he learns how plants grow. Next month, the group plans (6) ______ plant more flowers along the path.",
+        blanks: [
+          { n: 1, opts: ["at", "in", "on"], ans: "at", exp: "具體時間點（8:30 a.m.）前面用介系詞 at。" },
+          { n: 2, opts: ["and", "but", "or"], ans: "and", exp: "戴上手套「並」開始工作，表示順接用 and。" },
+          { n: 3, opts: ["was", "is", "were"], ans: "was", exp: "Last week 過去式背景，且主詞 a cool breeze 為單數，故用 was。" },
+          { n: 4, opts: ["picked up", "looked for", "turned on"], ans: "picked up", exp: "pick up rubbish 意為「撿垃圾」，符合情境。" },
+          { n: 5, opts: ["because", "so", "unless"], ans: "because", exp: "前後為因果說明，喜歡戶外活動「因為」能學到植物生長，用 because。" },
+          { n: 6, opts: ["to", "for", "with"], ans: "to", exp: "plan to + 原形動詞 表示「計畫做某事」。" }
+        ]
+      },
+      {
+        title: "Preparing for a School English Speech",
+        text: "Next Friday, Clara has to give a two-minute speech in English class. She chose the topic "My Favourite Book" (1) ______ she loves reading stories every night. Yesterday evening, she practiced speaking in front (2) ______ her mirror so she wouldn't forget her words. At first, she spoke (3) ______ fast, so her brother told her to slow down and smile. Clara has already practiced three times, and she (4) ______ much more confident today. She plans to bring her book to class (5) ______ show the cover to her classmates. With enough practice, she hopes she (6) ______ do well on Friday.",
+        blanks: [
+          { n: 1, opts: ["because", "although", "before"], ans: "because", exp: "選這個題目「因為」她每晚都喜歡看故事，用 because。" },
+          { n: 2, opts: ["of", "at", "to"], ans: "of", exp: "固定搭配 in front of（在……前面）。" },
+          { n: 3, opts: ["too", "enough", "never"], ans: "too", exp: "too fast 意為「太快」，所以哥哥提醒她放慢速度。" },
+          { n: 4, opts: ["feels", "felt", "feeling"], ans: "feels", exp: "today 搭配現在式，主詞 she 為第三人稱單數，用 feels。" },
+          { n: 5, opts: ["and", "but", "or"], ans: "and", exp: "帶書去教室「並」展示封面，表示並列用 and。" },
+          { n: 6, opts: ["will", "did", "was"], ans: "will", exp: "hoping for next Friday（下週五的表現），用未來助動詞 will。" }
+        ]
+      },
+      {
+        title: "A Fun Afternoon at the Bakery",
+        text: "Last Wednesday afternoon, Maya visited a small bakery near her school. She wanted to buy a loaf of bread (1) ______ her mum loved toast for breakfast. Inside the shop, a friendly baker (2) ______ fresh rolls out of the oven. Maya asked if she could try a small piece of banana cake, (3) ______ the baker smiled and said yes. It was so delicious that she bought two slices (4) ______ her brother too. On her way home, she met a classmate (5) ______ walked with her to the bus stop. Maya decided she (6) ______ visit the bakery again next week.",
+        blanks: [
+          { n: 1, opts: ["because", "but", "or"], ans: "because", exp: "買麵包「因為」媽媽早餐喜歡吃吐司，表原因用 because。" },
+          { n: 2, opts: ["took", "takes", "taking"], ans: "took", exp: "Last Wednesday 過去式情境，take out 的過去式為 took。" },
+          { n: 3, opts: ["and", "so", "unless"], ans: "and", exp: "店員微笑「並」答應，順接用 and。" },
+          { n: 4, opts: ["for", "at", "from"], ans: "for", exp: "buy something for someone 表示「為某人買某物」。" },
+          { n: 5, opts: ["who", "what", "where"], ans: "who", exp: "先行詞 a classmate 為人，引導形容詞子句可用 who。" },
+          { n: 6, opts: ["would", "did", "was"], ans: "would", exp: "過去式敘述中表達「當時決定（未來會）再去」，用 would。" }
+        ]
+      },
+      {
+        title: "Getting Ready for Winter Holidays",
+        text: "Winter holiday is coming soon, and Leo is packing his bag for a trip to the mountains. Yesterday, he checked the weather forecast (1) ______ his phone and saw that it would be cold. He packed two warm sweaters, thick socks, (2) ______ his winter coat. He also put his camera (3) ______ his backpack so he could take photos of the snow. His dad reminded him not (4) ______ forget his charger and warm gloves. Leo is excited (5) ______ he has never seen real snow before. He hopes the roads (6) ______ clear so their trip goes smoothly.",
+        blanks: [
+          { n: 1, opts: ["on", "in", "to"], ans: "on", exp: "在手機上看天氣預報，搭配介系詞 on his phone。" },
+          { n: 2, opts: ["and", "but", "so"], ans: "and", exp: "列舉最後一項衣物用 and。" },
+          { n: 3, opts: ["into", "under", "past"], ans: "into", exp: "put something into a backpack 表示「把東西放進背包裡」。" },
+          { n: 4, opts: ["to", "for", "with"], ans: "to", exp: "remind someone not to + 原形動詞 表示「提醒某人別忘了做某事」。" },
+          { n: 5, opts: ["because", "although", "before"], ans: "because", exp: "興奮「因為」以前從未看過真正的雪，用 because。" },
+          { n: 6, opts: ["are", "were", "being"], ans: "are", exp: "希望未來/假期期間路況良好，用現在式 are 表達一般現況與期望。" }
+        ]
+      },
+      {
+        title: "Tidying Up Before the Weekend",
+        text: "Every Friday evening, Sam spends thirty minutes tidying his desk before the weekend starts. Last Friday, there (1) ______ many notebooks, pens, and old papers on his table. First, he threw away empty drink bottles (2) ______ old receipts. Next, he put his English books (3) ______ the shelf above his desk. He also cleaned his keyboard with a small brush (4) ______ dust makes keys stick. When he finished, his room looked much (5) ______ than before. Sam felt relaxed and ready (6) ______ enjoy his Saturday.",
+        blanks: [
+          { n: 1, opts: ["were", "was", "is"], ans: "were", exp: "Last Friday 過去式，且 many notebooks 為複數，故用 were。" },
+          { n: 2, opts: ["and", "or", "but"], ans: "and", exp: "丟掉空瓶「和」舊收據，並列用 and。" },
+          { n: 3, opts: ["on", "at", "between"], ans: "on", exp: "把書放在書架上用介系詞 on the shelf。" },
+          { n: 4, opts: ["because", "so", "although"], ans: "because", exp: "清鍵盤「因為」灰塵會讓按鍵卡住，用 because。" },
+          { n: 5, opts: ["cleaner", "clean", "cleanest"], ans: "cleaner", exp: "than before 表示與過去比較，用比較級 cleaner。" },
+          { n: 6, opts: ["to", "for", "in"], ans: "to", exp: "be ready to + 原形動詞 表示「準備好做某事」。" }
+        ]
+      },
+      {
+        title: "Learning to Play the Guitar",
+        text: "Three months ago, Nina borrowed an old acoustic guitar from her uncle. She wanted to learn how (1) ______ play her favourite pop songs. At first, her fingers hurt (2) ______ she pressed the metal strings. She practiced for twenty minutes every day (3) ______ dinner. Her uncle showed her three easy chords (4) ______ showed her how to strum slowly. Last weekend, Nina played a whole song (5) ______ her family at home. Everyone clapped for her, and she knows she (6) ______ keep improving with practice.",
+        blanks: [
+          { n: 1, opts: ["to", "for", "with"], ans: "to", exp: "how to + 原形動詞 表示「如何做某事」。" },
+          { n: 2, opts: ["when", "where", "which"], ans: "when", exp: "「當」她按金屬弦時手指會痛，表時間用 when。" },
+          { n: 3, opts: ["after", "during", "until"], ans: "after", exp: "晚餐「後」練習二十分鐘，用 after dinner。" },
+          { n: 4, opts: ["and", "but", "or"], ans: "and", exp: "教三個簡單和弦「並」示範慢慢刷弦，用 and。" },
+          { n: 5, opts: ["for", "to", "at"], ans: "for", exp: "為家人演奏一首完整的歌，用 for her family。" },
+          { n: 6, opts: ["will", "did", "was"], ans: "will", exp: "知道只要練習就會「持續進步」，用未來式 will。" }
+        ]
+      },
+      {
+        title: "A Walk Through the Night Market",
+        text: "On Saturday evening, Tim and his sister walked through a busy night market with their parents. Lights were shining bright, (1) ______ people were walking slowly along the stalls. Tim stopped (2) ______ a small stand to watch someone make fresh dumplings. His sister bought a cup of cold lemon tea (3) ______ the warm evening. They shared a plate of fried noodles (4) ______ sat on wooden stools near the corner. Before going home, Tim bought a small keychain (5) ______ his best friend. They all agreed that it (6) ______ a fun night out.",
+        blanks: [
+          { n: 1, opts: ["and", "but", "or"], ans: "and", exp: "燈火明亮「且」人們沿著攤位慢慢走，用 and 連接。" },
+          { n: 2, opts: ["at", "in", "to"], ans: "at", exp: "在某個小攤位前停下來，用介系詞 at a small stand。" },
+          { n: 3, opts: ["for", "from", "with"], ans: "for", exp: "在溫暖的夜晚買一杯冷檸檬茶，用 for the warm evening。" },
+          { n: 4, opts: ["and", "so", "although"], ans: "and", exp: "分享炒麵「並」坐在角落的小木凳上，用 and。" },
+          { n: 5, opts: ["for", "of", "at"], ans: "for", exp: "買鑰匙圈送給最好的朋友，用 for his best friend。" },
+          { n: 6, opts: ["was", "is", "were"], ans: "was", exp: "整段為過去式敘事，且主詞 it 為單數，故用 was。" }
+        ]
+      },
+      {
+        title: "Starting a Morning Reading Habit",
+        text: "A few weeks ago, Joy started reading English short stories for fifteen minutes every morning. She keeps her book right next (1) ______ her bed so she sees it first thing. Reading a little bit each day helps her learn new words (2) ______ guessing from the story. When she meets a word she doesn't know, she writes it (3) ______ in a small notebook. She looks up the meaning later (4) ______ she finishes the chapter. Joy feels much more relaxed (5) ______ she starts her day with a quiet story. Next month, she plans (6) ______ read a longer book.",
+        blanks: [
+          { n: 1, opts: ["to", "at", "on"], ans: "to", exp: "固定搭配 next to（在……旁邊）。" },
+          { n: 2, opts: ["by", "with", "for"], ans: "by", exp: "by + V-ing 表示「透過……方式」，這裡指透過故事猜測詞義。" },
+          { n: 3, opts: ["down", "up", "off"], ans: "down", exp: "write something down 意為「把……寫下來」。" },
+          { n: 4, opts: ["after", "before", "unless"], ans: "after", exp: "讀完那個章節「之後」再查意思，用 after。" },
+          { n: 5, opts: ["when", "where", "what"], ans: "when", exp: "「當」她以安靜的故事開啟一天時感到更放鬆，用 when。" },
+          { n: 6, opts: ["to", "for", "in"], ans: "to", exp: "plan to + 原形動詞 表示「計畫做某事」。" }
+        ]
+      },
+      {
+        title: "Helping at a Charity Book Sale",
+        text: "Last Saturday morning, Oliver helped his class set up a charity book sale in the school hall. Students brought storybooks, comics, (1) ______ dictionaries from home. Oliver put labels (2) ______ the boxes so buyers could find books easily. Many parents arrived early (3) ______ choose books for their children. By noon, they had sold almost all the books (4) ______ raised money for a local animal shelter. Oliver felt proud (5) ______ he could help animals in need. The class hopes they (6) ______ organize another sale next year.",
+        blanks: [
+          { n: 1, opts: ["and", "but", "or"], ans: "and", exp: "故事書、漫畫「和」字典，並列用 and。" },
+          { n: 2, opts: ["on", "at", "between"], ans: "on", exp: "在箱子上貼標籤，用介系詞 on the boxes。" },
+          { n: 3, opts: ["to", "for", "from"], ans: "to", exp: "早點到「是為了」幫孩子挑書，不定詞 to 表目的。" },
+          { n: 4, opts: ["and", "so", "although"], ans: "and", exp: "賣出幾乎所有書「並」為動物收容所募款，用 and。" },
+          { n: 5, opts: ["because", "although", "before"], ans: "because", exp: "感到驕傲「因為」能幫助有需要的動物，用 because。" },
+          { n: 6, opts: ["can", "did", "were"], ans: "can", exp: "希望明年「能夠」再辦一次義賣，用 can。" }
+        ]
+      },
+      {
+        title: "A Rainy Sunday at Home",
+        text: "Yesterday it rained heavily all day, so Kevin stayed home with his family. In the morning, he helped his dad make hot soup (1) ______ lunch. After eating, Kevin sat (2) ______ the window and watched raindrops run down the glass. He drew a picture of a rainy city street (3) ______ listened to soft music. Later, his mum made warm tea, (4) ______ they played a card game together at the table. Even though they couldn't go out, Kevin thought it (5) ______ a cozy day. Tomorrow he (6) ______ walk to school if the weather clears up.",
+        blanks: [
+          { n: 1, opts: ["for", "at", "to"], ans: "for", exp: "做熱湯「當作」午餐，用 for lunch。" },
+          { n: 2, opts: ["by", "into", "under"], ans: "by", exp: "坐在窗邊用 by the window。" },
+          { n: 3, opts: ["and", "but", "or"], ans: "and", exp: "畫畫「並」聽輕柔的音樂，用 and 連接。" },
+          { n: 4, opts: ["and", "so", "unless"], ans: "and", exp: "媽媽泡了熱茶，「然後／並且」大家一起玩牌，用 and。" },
+          { n: 5, opts: ["was", "is", "were"], ans: "was", exp: "昨日整段為過去式，主詞 it 為單數，故用 was。" },
+          { n: 6, opts: ["will", "did", "was"], ans: "will", exp: "Tomorrow 搭配未來式 will walk。" }
+        ]
+      }
     ];
 
     function buildExamQuestions(setId) {
-      const list = [];
-      const base = (setId - 1) * 5;
-      const pick = (i) => KET_WORDS[(base + i) % KET_WORDS.length];
-      const makeOpts = (target) => {
-        const others = KET_WORDS.filter(x => x.w !== target.w);
-        const picked = [];
-        for (let k = 0; k < 3; k++) {
-          picked.push(others[(setId * 3 + k + target.w.length) % others.length].w);
-        }
-        return [target.w, ...picked].sort((a, b) => a.localeCompare(b));
-      };
+      const questions = [];
+      let qNum = 1;
 
-      // 1-6: 中翻英選擇 (6題)
-      for (let i = 0; i < 6; i++) {
-        const item = pick(i * 2);
-        list.push({
-          n: list.length + 1,
-          kind: "choice",
-          tag: "中翻英選擇",
-          prompt: `「${item.zh} (${item.p})」對應的英文單字是？`,
-          answer: item.w,
-          options: makeOpts(item),
-          exp: `${item.w}（${item.p}）意思是「${item.zh}」，英文解釋：${item.def}。`
-        });
-      }
-
-      // 7-12: 情境克漏字 (6題)
-      for (let i = 0; i < 6; i++) {
-        const c = CLOZE_SENTENCES[(setId + i) % CLOZE_SENTENCES.length];
-        list.push({
-          n: list.length + 1,
-          kind: "choice",
-          tag: "情境克漏字",
-          prompt: c.q,
-          answer: c.ans,
-          options: [...c.opts].sort(),
-          exp: c.exp
-        });
-      }
-
-      // 13-16: 英文釋義 (4題)
+      // Part 1: 告示／短訊理解 (4題)
       for (let i = 0; i < 4; i++) {
-        const item = pick(i * 3 + 1);
-        list.push({
-          n: list.length + 1,
-          kind: "choice",
-          tag: "英文釋義",
-          prompt: `Which word matches: "${item.def}"?`,
-          answer: item.w,
-          options: makeOpts(item),
-          exp: `英文釋義 "${item.def}" 對應 ${item.w}（${item.zh}）。`
+        const item = NOTICE_POOL[(setId + i) % NOTICE_POOL.length];
+        questions.push({
+          n: qNum++,
+          part: 1,
+          partTitle: "Part 1：告示／短訊理解（共 4 題）",
+          partDesc: "閱讀生活告示、簡訊或便條，選出最符合意思的選項。",
+          notice: item.notice,
+          prompt: item.q,
+          options: shuffle(item.opts),
+          answer: item.ans,
+          exp: item.exp
         });
       }
 
-      // 17-20: 單字拼字 (4題)
+      // Part 2: 日常對話接龍 (4題)
       for (let i = 0; i < 4; i++) {
-        const item = pick(i * 4 + 3);
-        const clue = `${item.w[0]}${" _".repeat(Math.max(1, item.w.length - 2))} ${item.w[item.w.length - 1]} (${item.w.length} 碼)`;
-        list.push({
-          n: list.length + 1,
-          kind: "spell",
-          tag: "單字拼字",
-          prompt: `請拼出「${item.zh} (${item.p})」｜提示：${clue}`,
-          speak: item.w,
-          answer: item.w,
-          exp: `正確拼字為 ${item.w}（${item.zh}）。`
+        const item = DIALOGUE_POOL[(setId * 2 + i) % DIALOGUE_POOL.length];
+        questions.push({
+          n: qNum++,
+          part: 2,
+          partTitle: "Part 2：日常對話接龍（共 4 題）",
+          partDesc: "根據情境對話，選出最自然、得體的英文回應。",
+          dialogue: item.prompt,
+          prompt: "選出最適合接在後面的回應：",
+          options: shuffle(item.opts),
+          answer: item.ans,
+          exp: item.exp
         });
       }
 
-      return list;
+      // Part 3: 短文閱讀測驗 (1篇短文 + 6題)
+      const passageObj = READING_PASSAGES[(setId - 1) % READING_PASSAGES.length];
+      passageObj.qs.forEach((rq, idx) => {
+        questions.push({
+          n: qNum++,
+          part: 3,
+          partTitle: "Part 3：短文閱讀測驗（共 6 題）",
+          partDesc: "先閱讀下方短文（約 100 字），再回答是非題（Right / Wrong / Doesn't say）與選擇題。",
+          passageTitle: idx === 0 ? passageObj.title : null,
+          passageText: idx === 0 ? passageObj.text : null,
+          prompt: rq.q,
+          options: rq.opts,
+          answer: rq.ans,
+          exp: rq.exp
+        });
+      });
+
+      // Part 4: 篇章克漏字 (1篇挖空短文 + 6題)
+      const clozeObj = CLOZE_PASSAGES[(setId - 1) % CLOZE_PASSAGES.length];
+      clozeObj.blanks.forEach((b, idx) => {
+        questions.push({
+          n: qNum++,
+          part: 4,
+          partTitle: "Part 4：篇章克漏字（文法＋單字搭配，共 6 題）",
+          partDesc: "閱讀短文並依上下文選出最適合填入空格的介系詞、時態、連接詞或片語。",
+          clozeTitle: idx === 0 ? clozeObj.title : null,
+          clozeText: idx === 0 ? clozeObj.text : null,
+          prompt: `空格 (${b.n}) 請選擇最適合的答案：`,
+          options: shuffle(b.opts),
+          answer: b.ans,
+          exp: b.exp
+        });
+      });
+
+      return questions;
     }
 
     /* Speech helper */
@@ -1333,7 +2226,7 @@
       const card = document.createElement("div");
       card.className = "exam-card";
       card.innerHTML = `
-        <div class="exam-tag">KET MOCK #${s.id}</div>
+        <div class="exam-tag">KET A2 MOCK #${s.id}</div>
         <div class="exam-name">${s.title}</div>
         <div class="exam-desc">${s.desc}（20 題）</div>
       `;
@@ -1359,30 +2252,53 @@
 
     function renderExamPaper() {
       const box = document.getElementById("paperQuestions");
+      let lastPart = 0;
+
       box.innerHTML = currentExamQs.map((q, idx) => {
-        if (q.kind === "choice") {
-          return `
-            <div class="paper-q" id="pq-${idx}">
-              <span class="audio-btn" style="margin-bottom:6px;display:inline-block;">${q.tag}</span>
-              <div style="font-weight:700;">${q.n}. ${q.prompt}</div>
-              <div class="paper-opts">
-                ${q.options.map(op => `
-                  <button type="button" class="opt-btn p-opt" data-idx="${idx}" data-op="${op}">${op}</button>
-                `).join("")}
-              </div>
-              <div id="pexp-${idx}" class="explain-box"></div>
+        let bannerHtml = "";
+        if (q.part !== lastPart) {
+          lastPart = q.part;
+          bannerHtml = `
+            <div class="part-banner">
+              <h3>${q.partTitle}</h3>
+              <p>${q.partDesc}</p>
             </div>
           `;
         }
-        return `
-          <div class="paper-q" id="pq-${idx}">
-            <span class="audio-btn" style="margin-bottom:6px;display:inline-block;">${q.tag}</span>
-            <div style="font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span>${q.n}. ${q.prompt}</span>
-              <button type="button" class="audio-btn" onclick="sayWord('${q.speak}')">🔊 發音</button>
+
+        let extraBlock = "";
+        if (q.notice) {
+          extraBlock = `<div class="notice-box">${q.notice}</div>`;
+        }
+        if (q.dialogue) {
+          extraBlock = `<div class="notice-box" style="background:#f0fdf4;border-color:#86efac;">${q.dialogue}</div>`;
+        }
+        if (q.passageText) {
+          extraBlock = `
+            <div class="passage-box">
+              <div class="passage-title">📖 ${q.passageTitle}</div>
+              <div class="passage-text">${q.passageText}</div>
             </div>
-            <div style="margin-top:8px;">
-              <input type="text" class="p-spell" data-idx="${idx}" placeholder="輸入英文單字" autocomplete="off" />
+          `;
+        }
+        if (q.clozeText) {
+          extraBlock = `
+            <div class="passage-box">
+              <div class="passage-title">✍️ 篇章克漏字短文：${q.clozeTitle}</div>
+              <div class="passage-text">${q.clozeText}</div>
+            </div>
+          `;
+        }
+
+        return `
+          ${bannerHtml}
+          <div class="paper-q" id="pq-${idx}">
+            ${extraBlock}
+            <div style="font-weight:700;">${q.n}. ${q.prompt}</div>
+            <div class="paper-opts">
+              ${q.options.map(op => `
+                <button type="button" class="opt-btn p-opt" data-idx="${idx}" data-op="${op.replace(/"/g, '&quot;')}">${op}</button>
+              `).join("")}
             </div>
             <div id="pexp-${idx}" class="explain-box"></div>
           </div>
@@ -1407,32 +2323,19 @@
       let right = 0;
 
       currentExamQs.forEach((q, idx) => {
-        let ans = "";
-        if (q.kind === "choice") {
-          const picked = document.querySelector(`.p-opt[data-idx="${idx}"].picked`);
-          ans = picked ? picked.dataset.op : "";
-        } else {
-          const inp = document.querySelector(`.p-spell[data-idx="${idx}"]`);
-          ans = inp ? inp.value.trim() : "";
-        }
-
-        const ok = ans.toLowerCase() === q.answer.toLowerCase();
+        const picked = document.querySelector(`.p-opt[data-idx="${idx}"].picked`);
+        const ans = picked ? picked.dataset.op : "";
+        const ok = ans === q.answer;
         if (ok) right++;
 
         const card = document.getElementById(`pq-${idx}`);
         card.classList.add(ok ? "mark-ok" : "mark-bad");
 
-        if (q.kind === "choice") {
-          document.querySelectorAll(`.p-opt[data-idx="${idx}"]`).forEach(btn => {
-            btn.disabled = true;
-            if (btn.dataset.op === q.answer) btn.classList.add("right");
-            else if (btn.dataset.op === ans && !ok) btn.classList.add("wrong");
-          });
-        } else {
-          const inp = document.querySelector(`.p-spell[data-idx="${idx}"]`);
-          inp.disabled = true;
-          inp.style.borderColor = ok ? "var(--ok)" : "var(--bad)";
-        }
+        document.querySelectorAll(`.p-opt[data-idx="${idx}"]`).forEach(btn => {
+          btn.disabled = true;
+          if (btn.dataset.op === q.answer) btn.classList.add("right");
+          else if (btn.dataset.op === ans && !ok) btn.classList.add("wrong");
+        });
 
         const exp = document.getElementById(`pexp-${idx}`);
         exp.classList.add("show");
