@@ -8,23 +8,20 @@
     :root {
       --bg: #f4f7fb;
       --surface: #ffffff;
-      --surface-soft: #eef3fa;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --primary-soft: #dbeafe;
-      --accent: #0f766e;
-      --accent-soft: #ccfbf1;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
+      --surface-soft: #eef3f9;
+      --text: #162233;
+      --muted: #5a6b82;
+      --primary: #1d5fd6;
+      --primary-soft: #e8f0fe;
       --ok: #15803d;
       --ok-bg: #dcfce7;
       --bad: #b91c1c;
       --bad-bg: #fee2e2;
       --warn: #b45309;
       --warn-bg: #fef3c7;
-      --radius: 16px;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --border: #d9e2ec;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(22, 34, 51, 0.06);
     }
 
     * {
@@ -42,144 +39,149 @@
       padding-bottom: 56px;
     }
 
+    /* Top Bar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 30;
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 18px;
     }
 
     .topbar-inner {
       max-width: 1040px;
       margin: 0 auto;
+      padding: 10px 18px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
 
-    .brand-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--text);
-    }
-
-    .level-pill {
+    .brand-badge {
       background: var(--primary);
       color: #fff;
-      font-size: 0.75rem;
-      padding: 2px 9px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-weight: 700;
+      letter-spacing: 0.4px;
     }
 
-    .topbar-controls {
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .topbar-tools {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .timer-pill {
-      display: inline-flex;
+    .timer-box {
+      display: flex;
       align-items: center;
       gap: 6px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.88rem;
     }
 
-    .timer-time {
+    .timer-clock {
       font-variant-numeric: tabular-nums;
+      font-weight: 800;
       color: var(--primary);
-      font-size: 0.98rem;
       min-width: 52px;
       text-align: center;
     }
 
-    .timer-time.danger {
+    .timer-clock.danger {
       color: var(--bad);
     }
 
-    .mini-btn {
+    select, button, input[type="text"] {
+      font-size: 0.88rem;
+      border-radius: 9px;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--surface);
       color: var(--text);
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 6px 10px;
     }
 
-    .mini-btn:hover {
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      filter: brightness(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
       border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      border-color: #c7dafc;
       color: var(--primary);
     }
 
-    .summary-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 0.8rem;
+    }
+
+    .summary-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
     }
 
-    .summary-btn:hover {
-      filter: brightness(0.95);
-    }
-
-    .wrap {
+    /* Main Layout */
+    .container {
       max-width: 1040px;
       margin: 22px auto 0;
       padding: 0 18px;
-    }
-
-    .hero-card {
-      background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .hero-card h1 {
-      font-size: 1.45rem;
-      margin-bottom: 4px;
-    }
-
-    .hero-card p {
-      font-size: 0.92rem;
-      opacity: 0.92;
     }
 
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .nav-tab {
@@ -188,8 +190,6 @@
       border-radius: var(--radius);
       padding: 14px 18px;
       text-align: left;
-      cursor: pointer;
-      transition: all 0.15s ease;
       box-shadow: var(--shadow);
     }
 
@@ -216,163 +216,74 @@
       border-radius: var(--radius);
       padding: 22px;
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
     }
 
     .panel-head {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .panel-head h2 {
-      font-size: 1.15rem;
+    .panel-title {
+      font-size: 1.25rem;
       font-weight: 800;
     }
 
-    .alpha-bar {
+    .panel-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Alphabet Grid */
+    .alpha-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
       gap: 7px;
-      margin-bottom: 16px;
+      margin: 12px 0 18px;
     }
 
     .alpha-btn {
       padding: 8px 0;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
+      text-align: center;
       font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    .alpha-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .alpha-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      border-radius: 9px;
+      background: var(--surface-soft);
     }
 
     .alpha-btn.wide {
       grid-column: span 2;
     }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .field {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    select, input[type="text"] {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.92rem;
-      background: #fff;
-      color: var(--text);
-    }
-
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 18px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-primary {
+    .alpha-btn.active {
       background: var(--primary);
+      border-color: var(--primary);
       color: #fff;
     }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-ghost {
-      background: var(--surface-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .exam-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-      gap: 12px;
-    }
-
-    .exam-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px;
-      background: #fff;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .exam-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.1);
-    }
-
-    .exam-tag {
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-
-    .exam-name {
-      font-weight: 800;
-      font-size: 1rem;
-      margin-bottom: 4px;
-    }
-
-    .exam-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .q-meta {
+    .setup-row {
       display: flex;
-      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
       align-items: center;
-      margin-bottom: 10px;
-      font-size: 0.88rem;
-      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .setup-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
       font-weight: 600;
     }
 
-    .progress-track {
+    /* Progress Bar */
+    .progress-wrap {
       height: 8px;
       background: var(--surface-soft);
       border-radius: 999px;
@@ -382,15 +293,16 @@
 
     .progress-bar {
       height: 100%;
-      background: var(--primary);
       width: 0%;
+      background: var(--primary);
       transition: width 0.25s ease;
     }
 
+    /* Question & Options */
     .q-word {
-      font-size: 1.35rem;
+      font-size: 1.7rem;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -398,42 +310,40 @@
     }
 
     .audio-btn {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid #99f6e4;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #c7dafc;
+      padding: 5px 11px;
+      font-size: 0.84rem;
       border-radius: 999px;
-      padding: 3px 11px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
     }
 
     .options-col {
       display: grid;
-      gap: 9px;
-      margin-top: 12px;
+      gap: 10px;
+      margin-top: 14px;
     }
 
     .opt-btn {
+      width: 100%;
       text-align: left;
-      padding: 11px 14px;
-      border-radius: 12px;
+      padding: 12px 15px;
+      border-radius: 11px;
       border: 1.5px solid var(--border);
-      background: #fff;
-      font-size: 0.94rem;
+      background: var(--surface);
+      font-size: 0.95rem;
       font-weight: 600;
-      cursor: pointer;
-      color: var(--text);
     }
 
     .opt-btn:hover:not(:disabled) {
       border-color: var(--primary);
-      background: var(--primary-soft);
+      background: #f8fbff;
     }
 
     .opt-btn.picked {
       border-color: var(--primary);
       background: var(--primary-soft);
+      color: var(--primary);
     }
 
     .opt-btn.right {
@@ -451,7 +361,7 @@
     .feedback-note {
       margin-top: 14px;
       padding: 12px 14px;
-      border-radius: 12px;
+      border-radius: 10px;
       font-size: 0.92rem;
       display: none;
     }
@@ -470,77 +380,129 @@
       color: var(--bad);
     }
 
+    /* 10 Mock Exam Cards */
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .exam-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .exam-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .exam-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .exam-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .exam-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Exam Paper */
     .part-banner {
       background: var(--surface-soft);
       border-left: 4px solid var(--primary);
       padding: 12px 16px;
       border-radius: 10px;
-      margin: 20px 0 12px;
+      margin: 22px 0 12px;
+    }
+
+    .part-banner:first-child {
+      margin-top: 0;
     }
 
     .part-banner h3 {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 800;
-      color: var(--text);
+      color: var(--primary);
     }
 
     .part-banner p {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--muted);
       margin-top: 2px;
     }
 
     .notice-box {
       background: #fffbeb;
-      border: 1.5px solid #fcd34d;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin: 8px 0 10px;
-      font-size: 0.95rem;
-      color: #1e293b;
+      border: 1.5px dashed #f59e0b;
+      border-radius: 11px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      font-size: 0.94rem;
       white-space: pre-line;
     }
 
     .passage-box {
       background: #f8fafc;
       border: 1.5px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 16px 18px;
-      margin: 10px 0 14px;
+      margin-bottom: 14px;
     }
 
     .passage-title {
       font-weight: 800;
       font-size: 1.02rem;
+      margin-bottom: 8px;
       color: var(--primary);
-      margin-bottom: 6px;
     }
 
     .passage-text {
-      font-size: 0.97rem;
-      color: #0f172a;
-      line-height: 1.75;
+      font-size: 0.96rem;
+      line-height: 1.8;
+      color: var(--text);
     }
 
     .paper-q {
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 15px;
       margin-bottom: 12px;
       background: #fff;
     }
 
     .paper-q.mark-ok {
-      border-left: 5px solid var(--ok);
+      border-color: #86efac;
+      background: #f0fdf4;
     }
 
     .paper-q.mark-bad {
-      border-left: 5px solid var(--bad);
+      border-color: #fca5a5;
+      background: #fef2f2;
     }
 
     .paper-opts {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 8px;
       margin-top: 10px;
     }
@@ -548,10 +510,10 @@
     .explain-box {
       margin-top: 10px;
       padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--surface-soft);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
       font-size: 0.88rem;
-      color: var(--text);
       display: none;
     }
 
@@ -559,30 +521,31 @@
       display: block;
     }
 
-    .modal-bg {
+    /* Modal */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.45);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
+      z-index: 60;
     }
 
-    .modal-bg.open {
+    .modal-backdrop.open {
       display: flex;
     }
 
     .modal-card {
-      background: #fff;
-      border-radius: 18px;
-      max-width: 720px;
       width: 100%;
-      max-height: 85vh;
+      max-width: 680px;
+      max-height: 86vh;
       overflow-y: auto;
+      background: var(--surface);
+      border-radius: 16px;
       padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
     }
 
     .kpi-row {
@@ -594,7 +557,7 @@
 
     .kpi-box {
       background: var(--surface-soft);
-      border-radius: 12px;
+      border-radius: 11px;
       padding: 12px;
       text-align: center;
     }
@@ -624,6 +587,7 @@
 
     th {
       background: var(--surface-soft);
+      font-weight: 700;
     }
 
     .hide {
@@ -641,188 +605,193 @@
   </style>
 </head>
 <body>
-
+  <!-- Top Bar with Timer & Today's Summary Button -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-title">
-        <span>KET 英語練習站</span>
-        <span class="level-pill">A2 Key</span>
+      <div class="brand">
+        <span class="brand-badge">KET A2</span>
+        <span class="brand-title">單字測驗 &amp; 模擬檢定</span>
       </div>
 
-      <div class="topbar-controls">
-        <div class="timer-pill">
+      <div class="topbar-tools">
+        <div class="timer-box">
           <select id="timerMode" aria-label="計時模式">
             <option value="up">正計時</option>
+            <option value="down-5">倒數 5 分</option>
             <option value="down-10">倒數 10 分</option>
             <option value="down-15">倒數 15 分</option>
             <option value="down-20">倒數 20 分</option>
           </select>
-          <span id="timerView" class="timer-time">00:00</span>
-          <button id="timerPauseBtn" class="mini-btn" type="button">暫停</button>
-          <button id="timerResetBtn" class="mini-btn" type="button">重設</button>
+          <span id="timerView" class="timer-clock">00:00</span>
+          <button id="timerPauseBtn" type="button" class="btn-ghost btn-sm">暫停</button>
+          <button id="timerResetBtn" type="button" class="btn-ghost btn-sm">重設</button>
         </div>
 
-        <button id="openSummaryBtn" class="summary-btn" type="button">
-          📊 今日練習總表 (<span id="topLogCount">0</span>)
+        <button id="openSummaryBtn" type="button" class="summary-pill">
+          <span>今日總結</span>
+          <span id="topLogCount">0</span><span>次</span>
+          <span>·</span>
+          <span id="topTotalMin">0 分</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero-card">
-      <div>
-        <h1>Cambridge KET (A2) 單字測驗 &amp; 模擬檢定</h1>
-        <p>A–Z 單字測驗＋10 回 20 題仿真檢定（告示短訊、日常對話接龍、短文閱讀測驗、篇章克漏字）、全程計時與今日練習紀錄。</p>
-      </div>
-      <div style="font-size:0.86rem;background:rgba(255,255,255,0.16);padding:8px 14px;border-radius:12px;">
-        今日總時長：<strong id="topTotalMin">0 分</strong>
-      </div>
-    </section>
-
-    <div class="nav-tabs">
-      <button id="tabVocab" class="nav-tab active" type="button">
-        <div class="tab-title">1. KET A–Z 單字測驗</div>
-        <div class="tab-sub">自由選 A–Z 字母或全字母，支援四選一、拼字與發音</div>
+  <main class="container">
+    <!-- Two Main Section Tabs -->
+    <nav class="nav-tabs" aria-label="主功能切換">
+      <button id="tabVocab" type="button" class="nav-tab active">
+        <div class="tab-title">1. KET 單字測驗（A–Z 分類＋拼字）</div>
+        <div class="tab-sub">依字母 A–Z 練習核心單字，支援發音、中文選擇與英文拼字</div>
       </button>
-      <button id="tabExam" class="nav-tab" type="button">
-        <div class="tab-title">2. KET 模擬檢定（10 回 × 20 題）</div>
-        <div class="tab-sub">告示短訊・日常對話・短文閱讀・篇章克漏字，交卷附解析</div>
+      <button id="tabExam" type="button" class="nav-tab">
+        <div class="tab-title">2. KET 模擬檢定（10 回完整試卷）</div>
+        <div class="tab-sub">每回 20 題（告示短訊・對話接龍・短文閱讀・篇章克漏字＋詳解）</div>
       </button>
-    </div>
+    </nav>
 
-    <section id="vocabSection">
-      <div class="panel" id="vocabSetupPanel">
+    <!-- SECTION 1: VOCABULARY QUIZ -->
+    <section id="vocabSection" class="panel">
+      <div id="vocabSetupPanel">
         <div class="panel-head">
-          <h2>選擇 KET 單字字母範圍</h2>
-          <span style="font-size:0.85rem;color:var(--muted);">已收錄 A–Z KET 高頻單字</span>
+          <div>
+            <h1 class="panel-title">KET 單字測驗</h1>
+            <p class="panel-desc">選擇 A–Z 特定字母或「全部 A–Z」，設定題型與題數後開始作答。</p>
+          </div>
         </div>
 
-        <div id="alphaGrid" class="alpha-bar"></div>
+        <div style="font-weight:700;font-size:0.92rem;">選擇字母範圍：</div>
+        <div id="alphaGrid" class="alpha-grid"></div>
 
-        <div class="toolbar">
-          <div class="field">
-            <label for="vocabModeSel">題型：</label>
+        <div class="setup-row">
+          <label class="setup-item">
+            <span>測驗題型：</span>
             <select id="vocabModeSel">
-              <option value="mixed">混合（選擇＋拼字）</option>
-              <option value="choice">四選一（看英選中）</option>
-              <option value="spelling">單字拼字</option>
+              <option value="choice">英翻中選擇題</option>
+              <option value="spell">中翻英拼字題</option>
+              <option value="mixed">混合題型（選擇＋拼字）</option>
             </select>
-          </div>
+          </label>
 
-          <div class="field">
-            <label for="vocabCountSel">題數：</label>
+          <label class="setup-item">
+            <span>題數：</span>
             <select id="vocabCountSel">
-              <option value="5">5 題</option>
-              <option value="10" selected>10 題</option>
+              <option value="10">10 題</option>
               <option value="15">15 題</option>
               <option value="20">20 題</option>
             </select>
-          </div>
+          </label>
 
-          <button id="startVocabBtn" class="btn btn-primary" type="button">開始單字測驗</button>
+          <button id="startVocabBtn" type="button" class="btn-primary">開始單字測驗</button>
         </div>
       </div>
 
-      <div class="panel hide" id="vocabPlayPanel">
-        <div class="q-meta">
-          <span id="vocabScopeLabel">字母：ALL</span>
+      <div id="vocabPlayPanel" class="hide">
+        <div class="panel-head">
           <div>
-            <span id="vocabStepLabel" style="margin-right:10px;">1 / 10</span>
-            <button id="exitVocabBtn" class="mini-btn" type="button">返回選單</button>
+            <span id="vocabScopeLabel" class="exam-tag">範圍：全部 A–Z</span>
+            <h2 id="vocabStepLabel" class="panel-title" style="margin-top:4px;">1 / 10</h2>
           </div>
+          <button id="exitVocabBtn" type="button" class="btn-ghost btn-sm">回單字設定</button>
         </div>
-        <div class="progress-track">
+
+        <div class="progress-wrap">
           <div id="vocabBar" class="progress-bar"></div>
         </div>
+
         <div id="vocabStage"></div>
       </div>
 
-      <div class="panel hide" id="vocabDonePanel">
-        <h2 style="margin-bottom:6px;">單字測驗完成！</h2>
-        <p id="vocabScoreText" style="color:var(--muted);margin-bottom:14px;"></p>
-        <div id="vocabSummaryList"></div>
-        <div style="margin-top:16px;display:flex;gap:10px;">
-          <button id="againVocabBtn" class="btn btn-primary" type="button">再測一次</button>
-          <button id="menuVocabBtn" class="btn btn-ghost" type="button">回字母選單</button>
+      <div id="vocabDonePanel" class="hide">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">單字測驗完成</h2>
+            <p id="vocabScoreText" class="panel-desc"></p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="againVocabBtn" type="button" class="btn-primary">再測一次</button>
+            <button id="menuVocabBtn" type="button" class="btn-ghost">更換字母／設定</button>
+          </div>
         </div>
+        <div id="vocabSummaryList"></div>
       </div>
     </section>
 
-    <section id="examSection" class="hide">
-      <div class="panel" id="examListPanel">
+    <!-- SECTION 2: 10 KET MOCK EXAMS -->
+    <section id="examSection" class="panel hide">
+      <div id="examListPanel">
         <div class="panel-head">
-          <h2>KET 模擬檢定（共 10 回，每回 20 題）</h2>
-          <span style="font-size:0.85rem;color:var(--muted);">告示短訊(4)・日常對話(4)・短文閱讀(6)・篇章克漏字(6)</span>
+          <div>
+            <h1 class="panel-title">KET 模擬檢定（共 10 回）</h1>
+            <p class="panel-desc">每回皆含 4 大題型共 20 題：Part 1 告示/短訊（4題）、Part 2 對話接龍（4題）、Part 3 短文閱讀（1篇6題）、Part 4 篇章克漏字（1篇6題）。</p>
+          </div>
         </div>
         <div id="examGrid" class="exam-grid"></div>
       </div>
 
-      <div class="panel hide" id="examPaperPanel">
+      <div id="examPaperPanel" class="hide">
         <div class="panel-head">
           <div>
-            <h2 id="paperTitle">第 1 回模擬檢定</h2>
-            <p id="paperSub" style="font-size:0.86rem;color:var(--muted);">共 20 題，完成後按「交卷看解析」</p>
+            <h2 id="paperTitle" class="panel-title"></h2>
+            <p id="paperSub" class="panel-desc"></p>
           </div>
-          <button id="backExamListBtn" class="btn btn-ghost" type="button">回模擬卷列表</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="gradeExamBtn" type="button" class="btn-primary">交卷看解析</button>
+            <button id="backExamListBtn" type="button" class="btn-ghost">回 10 回試卷列表</button>
+          </div>
         </div>
 
         <div id="paperQuestions"></div>
-
-        <div style="margin-top:20px;display:flex;gap:12px;align-items:center;">
-          <button id="gradeExamBtn" class="btn btn-primary" type="button">交卷看解析</button>
-        </div>
       </div>
     </section>
   </main>
 
-  <div id="summaryModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+  <!-- Today's Summary Modal -->
+  <div id="summaryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="summaryModalTitle">
     <div class="modal-card">
-      <div class="panel-head" style="border-bottom:1px solid var(--border);padding-bottom:12px;">
+      <div class="panel-head" style="margin-bottom:10px;padding-bottom:10px;">
         <div>
-          <h2 id="modalHeading">📊 今日練習總表</h2>
-          <p id="modalDateText" style="font-size:0.84rem;color:var(--muted);"></p>
+          <h2 id="summaryModalTitle" class="panel-title">今日練習總結</h2>
+          <p id="modalDateText" class="panel-desc"></p>
         </div>
-        <button id="closeSummaryBtn" class="btn btn-ghost" type="button">關閉</button>
+        <button id="closeSummaryBtn" type="button" class="btn-ghost btn-sm">關閉</button>
       </div>
 
       <div class="kpi-row">
         <div class="kpi-box">
           <div id="kpiSessions" class="kpi-val">0</div>
-          <div class="kpi-lbl">今日完成次數</div>
+          <div class="kpi-lbl">完成測驗次數</div>
         </div>
         <div class="kpi-box">
           <div id="kpiAvg" class="kpi-val">0%</div>
-          <div class="kpi-lbl">今日平均正確率</div>
+          <div class="kpi-lbl">平均正確率</div>
         </div>
         <div class="kpi-box">
           <div id="kpiTime" class="kpi-val">00:00</div>
-          <div class="kpi-lbl">今日累積時間</div>
+          <div class="kpi-lbl">累計練習時間</div>
         </div>
       </div>
 
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>時間</th>
-              <th>練習項目</th>
-              <th>耗時</th>
-              <th>成績</th>
-            </tr>
-          </thead>
-          <tbody id="summaryTbody"></tbody>
-        </table>
-      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>時間</th>
+            <th>練習項目</th>
+            <th>耗時</th>
+            <th>正確率</th>
+          </tr>
+        </thead>
+        <tbody id="summaryTbody"></tbody>
+      </table>
 
-      <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;">
-        <button id="resetTodayLogsBtn" class="mini-btn" style="color:var(--bad);border-color:#fca5a5;" type="button">清除今日紀錄</button>
-        <span style="font-size:0.8rem;color:var(--muted);">自動保存在本機瀏覽器</span>
+      <div style="margin-top:16px;text-align:right;">
+        <button id="resetTodayLogsBtn" type="button" class="btn-ghost btn-sm" style="color:var(--bad);">清空今日紀錄</button>
       </div>
     </div>
   </div>
 
   <script>
+    /* KET Vocabulary Bank (A-Z) */
     const KET_WORDS = [
       { w: "airport", p: "n.", zh: "機場", def: "where planes take off and land" },
       { w: "arrive", p: "v.", zh: "到達", def: "to reach a place at the end of a trip" },
@@ -902,22 +871,31 @@
       { w: "zero", p: "n.", zh: "零", def: "the number 0" }
     ];
 
+    /* =========================================================
+       10 KET MOCK EXAM SETS (20 QUESTIONS EACH)
+       Structure per set (total = 20 questions):
+       - Part 1 (Q1–Q4): 告示／短訊理解 (4題)
+       - Part 2 (Q5–Q8): 日常對話接龍 (4題)
+       - Part 3 (Q9–Q14): 短文閱讀測驗 - 80~120字短文 + Right/Wrong/Doesn't say & 選擇 (6題)
+       - Part 4 (Q15–Q20): 篇章克漏字 - 同一篇文章挖空6題考介系詞/時態/連接詞/單字搭配 (6題)
+       ========================================================= */
     const EXAM_SETS = [
-      { id: 1, title: "第 1 回：旅行與週末計畫", desc: "火車延誤短訊・車站問答・台南小旅行短文・社區園藝克漏字" },
-      { id: 2, title: "第 2 回：學校社團與課程", desc: "圖書館告示・問路應答・機器人社短文・英文演講克漏字" },
-      { id: 3, title: "第 3 回：美食餐廳與點餐", desc: "商店紙條・道歉應答・農場體驗短文・烘焙坊克漏字" },
-      { id: 4, title: "第 4 回：購物商店與折扣", desc: "泳池公告・試穿對話・假日市集短文・寒假準備克漏字" },
-      { id: 5, title: "第 5 回：健康運動與作息", desc: "家人便條・借用請求・河畔慢跑短文・週末整理克漏字" },
-      { id: 6, title: "第 6 回：家庭生活與居家", desc: "社團通知・頻率問答・搬新家短文・學吉他克漏字" },
-      { id: 7, title: "第 7 回：天氣季節與戶外", desc: "露營簡訊・報喜應答・松湖健行短文・逛夜市克漏字" },
-      { id: 8, title: "第 8 回：城市生活與交通", desc: "咖啡優惠・點餐建議・攝影社短文・晨讀習慣克漏字" },
-      { id: 9, title: "第 9 回：興趣嗜好與藝文", desc: "火車延誤短訊・問路應答・科學營短文・愛心義賣克漏字" },
-      { id: 10, title: "第 10 回：KET 全真綜合檢定", desc: "圖書館告示・道歉應答・烤餅乾短文・雨天居家克漏字" }
+      { id: 1, title: "第 1 回：旅行與週末計畫", desc: "火車延誤短訊・車站問答・京都小旅行短文・旅遊準備克漏字" },
+      { id: 2, title: "第 2 回：學校社團與課程", desc: "社團通知・借書對話・學校戲劇社短文・開學日誌克漏字" },
+      { id: 3, title: "第 3 回：美食餐廳與點餐", desc: "餐廳訂位紙條・點餐應答・夜市美食短文・烘焙坊體驗克漏字" },
+      { id: 4, title: "第 4 回：購物商店與折扣", desc: "特價告示・退換貨對話・假日市集短文・網購經驗克漏字" },
+      { id: 5, title: "第 5 回：健康運動與作息", desc: "游泳池告示・看病提議・晨跑習慣短文・健康生活克漏字" },
+      { id: 6, title: "第 6 回：家庭生活與居家", desc: "家人留言條・家務分工對話・搬新家短文・週末大掃除克漏字" },
+      { id: 7, title: "第 7 回：天氣季節與戶外", desc: "露營提醒簡訊・天氣提議・山區健行短文・四季旅遊克漏字" },
+      { id: 8, title: "第 8 回：城市生活與交通", desc: "公車改道公告・問路應答・單車城市短文・通勤日常克漏字" },
+      { id: 9, title: "第 9 回：興趣嗜好與藝文", desc: "音樂會票務簡訊・邀約回應・攝影社短文・學吉他克漏字" },
+      { id: 10, title: "第 10 回：KET 全真綜合檢定", desc: "生活公告・情境對話・暑期營隊短文・成長故事克漏字" }
     ];
 
     const NOTICE_POOL = [
       {
-        notice: "【簡訊 from Leo】\nHi Sam, the 4:30 bus is full today. I'm taking the 4:45 train instead. Meet me outside the station!",
+        notice: `【簡訊 from Leo】
+Hi Sam, the 4:30 bus is full today. I'm taking the 4:45 train instead. Meet me outside the station!`,
         q: "What is Leo doing now?",
         opts: [
           "He is going by train instead of bus.",
@@ -928,7 +906,9 @@
         exp: "簡訊提到公車客滿，Leo 改搭 4:45 的火車，並在車站外會合。"
       },
       {
-        notice: "【圖書館告示】\nQuiet Study Room\nNo food or drinks allowed. Please return all books by Friday evening.",
+        notice: `【圖書館告示】
+Quiet Study Room
+No food or drinks allowed. Please return all books by Friday evening.`,
         q: "What does this notice tell students?",
         opts: [
           "You cannot eat or drink in this room.",
@@ -939,7 +919,8 @@
         exp: "No food or drinks allowed 表示此區禁止飲食。"
       },
       {
-        notice: "【商店紙條】\nSorry, the shop will open 30 minutes late today (at 10:30 a.m.) because of a delivery.",
+        notice: `【商店紙條】
+Sorry, the shop will open 30 minutes late today (at 10:30 a.m.) because of a delivery.`,
         q: "When can customers go inside today?",
         opts: [
           "From 10:30 a.m.",
@@ -950,7 +931,8 @@
         exp: "原本 10 點開門，延後 30 分鐘，所以今天 10:30 a.m. 才營業。"
       },
       {
-        notice: "【運動中心公告】\nSwimming pool closes at 6:00 p.m. on Sundays for cleaning. Last entry is 5:15 p.m.",
+        notice: `【運動中心公告】
+Swimming pool closes at 6:00 p.m. on Sundays for cleaning. Last entry is 5:15 p.m.`,
         q: "On Sundays, what must swimmers remember?",
         opts: [
           "You cannot enter after 5:15 p.m.",
@@ -961,7 +943,8 @@
         exp: "Last entry is 5:15 p.m. 意思是最後入場時間為下午 5:15。"
       },
       {
-        notice: "【家人便條】\nMom — I've already walked Max and done my homework. Dinner is in the fridge. Back at 8!",
+        notice: `【家人便條】
+Mom — I've already walked Max and done my homework. Dinner is in the fridge. Back at 8!`,
         q: "What has the writer already finished?",
         opts: [
           "Walking the dog and doing homework",
@@ -972,7 +955,8 @@
         exp: "already walked Max and done my homework 表示已經遛狗並寫完作業。"
       },
       {
-        notice: "【學校社團通知】\nMusic Club practice moved from Room 202 to the Hall today because the piano is being fixed.",
+        notice: `【學校社團通知】
+Music Club practice moved from Room 202 to the Hall today because the piano is being fixed.`,
         q: "Why is practice in the Hall today?",
         opts: [
           "Someone is repairing the piano.",
@@ -983,7 +967,8 @@
         exp: "because the piano is being fixed 說明是因為鋼琴正在修理。"
       },
       {
-        notice: "【露營領隊簡訊】\nBring warm jackets tonight! It will be windy and around 12°C up on the hill.",
+        notice: `【露營領隊簡訊】
+Bring warm jackets tonight! It will be windy and around 12°C up on the hill.`,
         q: "What advice does the message give?",
         opts: [
           "Wear warm clothes for cold, windy weather.",
@@ -994,7 +979,8 @@
         exp: "晚上山上起風且約 12°C，提醒大家帶保暖外套。"
       },
       {
-        notice: "【咖啡廳優惠牌】\nBuy any sandwich before 11:00 a.m. and get a small coffee for free!",
+        notice: `【咖啡廳優惠牌】
+Buy any sandwich before 11:00 a.m. and get a small coffee for free!`,
         q: "How can you get a free small coffee?",
         opts: [
           "Order a sandwich in the morning before 11.",
@@ -1008,7 +994,8 @@
 
     const DIALOGUE_POOL = [
       {
-        prompt: "A: Would you like to go to the science museum this Saturday?\nB: ___________________________",
+        prompt: `A: Would you like to go to the science museum this Saturday?
+B: ___________________________`,
         opts: [
           "That sounds great! What time shall we meet?",
           "Yes, I went there last year.",
@@ -1018,7 +1005,8 @@
         exp: "對方提出週末去博物館的邀約，自然回應是表達贊同並約時間。"
       },
       {
-        prompt: "A: Excuse me, how do I get to the train station from here?\nB: ___________________________",
+        prompt: `A: Excuse me, how do I get to the train station from here?
+B: ___________________________`,
         opts: [
           "Go straight ahead and turn left at the bank.",
           "I missed the last train too.",
@@ -1028,7 +1016,8 @@
         exp: "問路時應給予方向指引（直走並在銀行左轉）。"
       },
       {
-        prompt: "A: I'm really sorry I'm late. The traffic was terrible.\nB: ___________________________",
+        prompt: `A: I'm really sorry I'm late. The traffic was terrible.
+B: ___________________________`,
         opts: [
           "Don't worry. We haven't started yet.",
           "You're welcome.",
@@ -1038,7 +1027,8 @@
         exp: "對方道歉遲到時，自然回應為「沒關係，還沒開始」。"
       },
       {
-        prompt: "A: Could I try this jacket on in a medium size?\nB: ___________________________",
+        prompt: `A: Could I try this jacket on in a medium size?
+B: ___________________________`,
         opts: [
           "Sure, the changing rooms are over there.",
           "No, it's raining outside.",
@@ -1048,7 +1038,8 @@
         exp: "在商店詢問試穿尺寸，店員會引導去試衣間。"
       },
       {
-        prompt: "A: Do you mind if I open the window? It's a bit warm.\nB: ___________________________",
+        prompt: `A: Do you mind if I open the window? It's a bit warm.
+B: ___________________________`,
         opts: [
           "Not at all. Go ahead.",
           "Yes, I closed it at noon.",
@@ -1058,7 +1049,8 @@
         exp: "Do you mind if...? 問是否介意，回答 Not at all 表示一點也不介意、請便。"
       },
       {
-        prompt: "A: How often do you play badminton with your brother?\nB: ___________________________",
+        prompt: `A: How often do you play badminton with your brother?
+B: ___________________________`,
         opts: [
           "Usually twice a week after school.",
           "For about forty minutes.",
@@ -1068,7 +1060,8 @@
         exp: "How often 問頻率，以 twice a week（一週兩次）作答最恰當。"
       },
       {
-        prompt: "A: I passed my English test this morning!\nB: ___________________________",
+        prompt: `A: I passed my English test this morning!
+B: ___________________________`,
         opts: [
           "Well done! You worked really hard for it.",
           "I'm sorry to hear that.",
@@ -1078,7 +1071,8 @@
         exp: "聽到別人考過或有好消息，應給予祝賀與鼓勵。"
       },
       {
-        prompt: "A: What kind of food do you want for dinner tonight?\nB: ___________________________",
+        prompt: `A: What kind of food do you want for dinner tonight?
+B: ___________________________`,
         opts: [
           "How about noodles or fried rice?",
           "At half past six.",
@@ -1088,7 +1082,6 @@
         exp: "詢問想吃什麼食物，可提出餐點建議。"
       }
     ];
-
     const READING_PASSAGES = [
       {
         title: "Mia's Weekend Trip to Tainan",
@@ -1280,7 +1273,7 @@
             q: "5. What did Ben and his mum eat before walking home?",
             opts: [
               "Hot soy milk and egg pancakes",
-              "Hamburgers and french fries",
+              " hamburgers and french fries",
               "Ice cream and chocolate cake"
             ],
             ans: "Hot soy milk and egg pancakes",
@@ -1639,7 +1632,7 @@
       },
       {
         title: "Preparing for a School English Speech",
-        text: "Next Friday, Clara has to give a two-minute speech in English class. She chose the topic \"My Favourite Book\" (1) ______ she loves reading stories every night. Yesterday evening, she practiced speaking in front (2) ______ her mirror so she wouldn't forget her words. At first, she spoke (3) ______ fast, so her brother told her to slow down and smile. Clara has already practiced three times, and she (4) ______ much more confident today. She plans to bring her book to class (5) ______ show the cover to her classmates. With enough practice, she hopes she (6) ______ do well on Friday.",
+        text: "Next Friday, Clara has to give a two-minute speech in English class. She chose the topic "My Favourite Book" (1) ______ she loves reading stories every night. Yesterday evening, she practiced speaking in front (2) ______ her mirror so she wouldn't forget her words. At first, she spoke (3) ______ fast, so her brother told her to slow down and smile. Clara has already practiced three times, and she (4) ______ much more confident today. She plans to bring her book to class (5) ______ show the cover to her classmates. With enough practice, she hopes she (6) ______ do well on Friday.",
         blanks: [
           { n: 1, opts: ["because", "although", "before"], ans: "because", exp: "選這個題目「因為」她每晚都喜歡看故事，用 because。" },
           { n: 2, opts: ["of", "at", "to"], ans: "of", exp: "固定搭配 in front of（在……前面）。" },
@@ -1747,19 +1740,11 @@
       }
     ];
 
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
     function buildExamQuestions(setId) {
       const questions = [];
       let qNum = 1;
 
+      // Part 1: 告示／短訊理解 (4題)
       for (let i = 0; i < 4; i++) {
         const item = NOTICE_POOL[(setId + i) % NOTICE_POOL.length];
         questions.push({
@@ -1775,6 +1760,7 @@
         });
       }
 
+      // Part 2: 日常對話接龍 (4題)
       for (let i = 0; i < 4; i++) {
         const item = DIALOGUE_POOL[(setId * 2 + i) % DIALOGUE_POOL.length];
         questions.push({
@@ -1790,6 +1776,7 @@
         });
       }
 
+      // Part 3: 短文閱讀測驗 (1篇短文 + 6題)
       const passageObj = READING_PASSAGES[(setId - 1) % READING_PASSAGES.length];
       passageObj.qs.forEach((rq, idx) => {
         questions.push({
@@ -1806,6 +1793,7 @@
         });
       });
 
+      // Part 4: 篇章克漏字 (1篇挖空短文 + 6題)
       const clozeObj = CLOZE_PASSAGES[(setId - 1) % CLOZE_PASSAGES.length];
       clozeObj.blanks.forEach((b, idx) => {
         questions.push({
@@ -1825,6 +1813,7 @@
       return questions;
     }
 
+    /* Speech helper */
     function sayWord(word) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
@@ -1834,6 +1823,7 @@
       window.speechSynthesis.speak(u);
     }
 
+    /* Timer Logic */
     let sec = 0;
     let startSec = 0;
     let paused = false;
@@ -1896,6 +1886,7 @@
     });
     initTimer();
 
+    /* Today's Summary Storage */
     function todayStorageKey() {
       const d = new Date();
       return `ket_log_${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
@@ -1968,6 +1959,7 @@
       }
     });
 
+    /* Section Tabs */
     const tabVocab = document.getElementById("tabVocab");
     const tabExam = document.getElementById("tabExam");
     const vocabSection = document.getElementById("vocabSection");
@@ -1987,6 +1979,7 @@
       vocabSection.classList.add("hide");
     });
 
+    /* A-Z Vocabulary Quiz */
     let pickedLetter = "ALL";
     let vQueue = [];
     let vIdx = 0;
@@ -2005,6 +1998,15 @@
       });
       alphaGrid.appendChild(b);
     });
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
 
     function launchVocabQuiz() {
       const mode = document.getElementById("vocabModeSel").value;
@@ -2056,7 +2058,7 @@
           </div>
           <p style="font-size:0.9rem;color:var(--muted);">提示：${q.def}</p>
           <div class="options-col">
-            ${q.opts.map((o, i) => `<button type="button" class="opt-btn" data-opt-idx="${i}">${o}</button>`).join("")}
+            ${q.opts.map(o => `<button type="button" class="opt-btn" data-val="${o}">${o}</button>`).join("")}
           </div>
           <div id="vNote" class="feedback-note"></div>
           <div style="margin-top:14px;">
@@ -2066,12 +2068,11 @@
 
         stage.querySelectorAll(".opt-btn").forEach(btn => {
           btn.addEventListener("click", () => {
-            const optIndex = parseInt(btn.dataset.optIdx, 10);
-            const ans = q.opts[optIndex];
+            const ans = btn.dataset.val;
             const ok = ans === q.zh;
-            stage.querySelectorAll(".opt-btn").forEach((b, idx) => {
+            stage.querySelectorAll(".opt-btn").forEach(b => {
               b.disabled = true;
-              if (q.opts[idx] === q.zh) b.classList.add("right");
+              if (b.dataset.val === q.zh) b.classList.add("right");
               else if (b === btn && !ok) b.classList.add("wrong");
             });
             completeVocabStep(ok, q, ans);
@@ -2170,6 +2171,7 @@
       document.getElementById("vocabSetupPanel").classList.remove("hide");
     });
 
+    /* 10 KET Mock Exams */
     let currentExamSet = null;
     let currentExamQs = [];
     let examDone = false;
@@ -2249,8 +2251,8 @@
             ${extraBlock}
             <div style="font-weight:700;">${q.n}. ${q.prompt}</div>
             <div class="paper-opts">
-              ${q.options.map((op, opIdx) => `
-                <button type="button" class="opt-btn p-opt" data-idx="${idx}" data-op-idx="${opIdx}">${op}</button>
+              ${q.options.map(op => `
+                <button type="button" class="opt-btn p-opt" data-idx="${idx}" data-op="${op.replace(/"/g, '&quot;')}">${op}</button>
               `).join("")}
             </div>
             <div id="pexp-${idx}" class="explain-box"></div>
@@ -2277,7 +2279,7 @@
 
       currentExamQs.forEach((q, idx) => {
         const picked = document.querySelector(`.p-opt[data-idx="${idx}"].picked`);
-        const ans = picked ? q.options[parseInt(picked.dataset.opIdx, 10)] : "";
+        const ans = picked ? picked.dataset.op : "";
         const ok = ans === q.answer;
         if (ok) right++;
 
@@ -2285,10 +2287,9 @@
         card.classList.add(ok ? "mark-ok" : "mark-bad");
 
         document.querySelectorAll(`.p-opt[data-idx="${idx}"]`).forEach(btn => {
-          const val = q.options[parseInt(btn.dataset.opIdx, 10)];
           btn.disabled = true;
-          if (val === q.answer) btn.classList.add("right");
-          else if (val === ans && !ok) btn.classList.add("wrong");
+          if (btn.dataset.op === q.answer) btn.classList.add("right");
+          else if (btn.dataset.op === ans && !ok) btn.classList.add("wrong");
         });
 
         const exp = document.getElementById(`pexp-${idx}`);
